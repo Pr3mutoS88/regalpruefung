@@ -1,0 +1,996 @@
+<!doctype html>
+<!--
+  Regalprüfung – Benutzerhandbuch (Quelltext)
+  © 2026 Maximilian Baumbach · Alle Rechte vorbehalten
+  Eigentümer und Ersteller: Maximilian Baumbach
+
+  PFLEGEREGEL: Dieses Handbuch wird mit JEDER neuen App-Version fortgeführt.
+  Bei jeder Änderung an der App:
+    1. betroffene Kapitel anpassen bzw. ergänzen,
+    2. Bildschirmfotos in handbuch/bilder/ erneuern, wenn sich die Oberfläche geändert hat
+       (nur Beispieldaten der fiktiven „Musterlager GmbH“ – keine echten Kunden- oder Firmendaten),
+    3. im Anhang „Änderungsverlauf“ einen Eintrag für die neue Version anlegen,
+    4. python3 handbuch/build_handbuch.py ausführen – Version und Datum werden aus der App übernommen.
+  Kapitel- und Abbildungsnummern sowie das Inhaltsverzeichnis entstehen automatisch.
+  Überschriften (h2/h3) kurz halten: sie müssen in einer Zeile stehen.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Regalprüfung – Handbuch</title>
+<style>
+@font-face{font-family:"Plex";src:url("fonts/IBMPlexSans-var.ttf") format("truetype");font-weight:100 700}
+@font-face{font-family:"Barlow";src:url("fonts/BarlowCondensed-600.ttf");font-weight:600}
+@font-face{font-family:"Barlow";src:url("fonts/BarlowCondensed-700.ttf");font-weight:700}
+@font-face{font-family:"PlexMono";src:url("fonts/IBMPlexMono-500.ttf");font-weight:500}
+:root{--ink:#1d232c;--muted:#5b6573;--steel:#2f5d86;--orange:#e8590c;--line:#d6dbe1;--soft:#f3f5f8;--g:#2b8a3e;--y:#e0a000;--r:#c92a2a}
+@page{size:A4;margin:24mm 18mm 22mm 20mm}
+html{font-family:"Plex",sans-serif;font-size:10pt;line-height:1.5;color:var(--ink)}
+body{margin:0}
+h1,h2,h3,h4{font-family:"Barlow",sans-serif;font-weight:700;line-height:1.15;color:var(--ink)}
+h2{font-size:22pt;margin:22pt 0 10pt;padding-bottom:5pt;border-bottom:2.5pt solid var(--orange);break-after:avoid}
+h2 .hn{color:var(--orange);margin-right:9pt}
+/* Kapitel laufen fortlaufend weiter (keine halbleeren Seiten am Kapitelende); nur nach dem Inhaltsverzeichnis neue Seite */
+.toc{break-after:page}
+h3{font-size:14pt;margin:16pt 0 5pt;color:var(--steel);break-after:avoid}
+h3 .hn{margin-right:7pt}
+h4{font-size:11.5pt;margin:12pt 0 3pt;break-after:avoid}
+p{margin:0 0 6pt;orphans:3;widows:3}
+ul,ol{margin:0 0 7pt;padding-left:16pt}
+li{margin:0 0 2.5pt}
+b,strong{font-weight:600}
+code,kbd,.mono{font-family:"PlexMono",monospace;font-size:8.8pt}
+kbd{border:0.6pt solid #9aa3ae;border-bottom-width:1.4pt;border-radius:2.5pt;padding:0 3pt;background:#fff;white-space:nowrap}
+.ui{font-weight:600;color:var(--steel)}
+table{width:100%;border-collapse:collapse;margin:4pt 0 9pt;font-size:9pt;break-inside:auto}
+th,td{border:0.6pt solid var(--line);padding:3pt 5pt;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr{break-inside:avoid}
+table.cl td:first-child{width:9%}
+table.verlauf{font-size:8.4pt}
+table.verlauf td{padding:2.5pt 5pt}
+figure{margin:8pt 0 12pt;break-inside:avoid;text-align:center}
+figure.mittel img{max-width:78%}
+figure img{max-width:100%;max-height:118mm;border:0.6pt solid var(--line);border-radius:3pt}
+figure.klein img{max-height:80mm}
+figure.halb img{max-width:72%}
+figcaption{font-size:8.5pt;color:var(--muted);margin-top:3pt;counter-increment:abb}
+figcaption::before{content:"Abb. " counter(abb) ": ";font-weight:600}
+body{counter-reset:abb}
+.hinweis,.wichtig,.tipp{border-left:3pt solid var(--steel);background:var(--soft);padding:5pt 8pt;margin:6pt 0 9pt;break-inside:avoid}
+.wichtig{border-color:var(--orange);background:#fff4ec}
+.tipp{border-color:var(--g);background:#eef8f0}
+.hinweis::before{content:"Hinweis: ";font-weight:600}
+.wichtig::before{content:"Wichtig: ";font-weight:600;color:var(--orange)}
+.tipp::before{content:"Tipp: ";font-weight:600;color:var(--g)}
+.amp{display:inline-block;padding:0 6pt;border-radius:8pt;color:#fff;font-weight:600;font-size:8.5pt}
+.amp.g{background:var(--g)}.amp.y{background:var(--y);color:#222}.amp.r{background:var(--r)}
+.schritte{counter-reset:s;list-style:none;padding-left:0}
+.schritte>li{counter-increment:s;padding-left:20pt;position:relative;margin-bottom:4pt}
+.schritte>li::before{content:counter(s);position:absolute;left:0;top:0.5pt;width:13pt;height:13pt;border-radius:50%;background:var(--steel);color:#fff;font-size:8pt;font-weight:600;text-align:center;line-height:13pt}
+/* Deckblatt */
+.deckblatt{height:247mm;display:flex;flex-direction:column;justify-content:space-between}
+.deckblatt .logo{display:flex;align-items:center;gap:10pt}
+.deckblatt .logo img{width:22mm;height:22mm}
+.deckblatt .logo span{font-family:"Barlow";font-weight:700;font-size:15pt;color:var(--steel)}
+.deckblatt h1{font-size:46pt;margin:0;line-height:1}
+.deckblatt .unter{font-family:"Barlow";font-weight:600;font-size:20pt;color:var(--muted);margin-top:6pt}
+.deckblatt .balken{height:5pt;background:var(--orange);width:60mm;margin:16pt 0}
+.deckblatt .meta td{border:none;padding:2pt 12pt 2pt 0;font-size:10.5pt}
+.deckblatt .meta td:first-child{color:var(--muted)}
+.deckblatt .copy{font-size:8.5pt;color:var(--muted);border-top:0.6pt solid var(--line);padding-top:6pt}
+/* Inhaltsverzeichnis */
+.toc h2{break-before:page}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:baseline;margin:0;line-height:1.36}
+.toc li.k{font-weight:600;margin-top:3.5pt}
+.toc li.u{padding-left:18pt;font-size:9.5pt}
+.toc li .nr{min-width:48pt;flex:none;padding-right:8pt;white-space:nowrap;box-sizing:content-box}
+.toc li.u .nr{min-width:30pt}
+.toc li .dots{flex:1;border-bottom:0.8pt dotted #9aa3ae;margin:0 4pt;transform:translateY(-3pt)}
+.toc li .s{flex:none;min-width:14pt;text-align:right}
+.impressum{font-size:8.5pt;color:var(--muted)}
+
+/* lange Pfade dürfen umbrechen – sonst verkleinert der PDF-Druck die ganze Seite */
+code{overflow-wrap:anywhere;word-break:break-word}
+</style>
+</head>
+<body>
+
+<section class="deckblatt">
+  <div class="logo"><img src="icon.png" alt=""><span>Regalprüfung</span></div>
+  <div>
+    <h1>Regalprüfung</h1>
+    <div class="unter">Benutzerhandbuch<br>Regalinspektionen nach DIN EN 15635</div>
+    <div class="balken"></div>
+    <table class="meta">
+      <tr><td>Programmversion</td><td><b>{{VERSION}}</b></td></tr>
+      <tr><td>Stand des Handbuchs</td><td>{{DATUM}}</td></tr>
+      <tr><td>Eigentümer und Ersteller</td><td><b>Maximilian Baumbach</b></td></tr>
+      <tr><td>Normgrundlage</td><td>DIN EN 15635:2009-08 (EN 15635:2008), BetrSichV § 14, DGUV Information 208-043</td></tr>
+    </table>
+  </div>
+  <div class="copy">© 2026 Maximilian Baumbach · Alle Rechte vorbehalten.<br>
+  Programm, Protokollvorlagen, Skripte und dieses Handbuch sind urheberrechtlich geschützt. Eigentümer und Ersteller ist Maximilian Baumbach.
+  Vervielfältigung, Weitergabe oder Veränderung – auch auszugsweise – nur mit seiner schriftlichen Zustimmung.</div>
+</section>
+
+<section class="toc">
+  <h2 data-ohne-nr>Inhaltsverzeichnis</h2>
+  {{TOC}}
+</section>
+
+<!-- ===================================================================== -->
+<h2>Einführung</h2>
+
+<h3>Wozu dient die App?</h3>
+<p>Die <b>Regalprüfung</b> ist ein Werkzeug für die professionelle Inspektion ortsfester Regalanlagen nach <b>DIN EN 15635</b> („Ortsfeste Regalsysteme aus Stahl – Anwendung und Wartung von Lagereinrichtungen“). Sie begleitet den gesamten Ablauf einer Prüfung:</p>
+<ul>
+  <li>Verwaltung der Regalanlagen Ihrer Kunden mit Stammdaten, technischen Daten und Belastungsangaben,</li>
+  <li>Durchführung der Prüfung mit Checkliste (32 oder 9 Prüfpunkte), Messungen und Mängelerfassung mit Fotos,</li>
+  <li>Bewertung der Schäden nach dem Ampelsystem der Norm (Grün / Gelb / Rot) mit automatischem Vorschlag aus dem Messwert,</li>
+  <li>Abschluss mit Unterschrift von Prüfer und Betreiber und Ausgabe eines Prüfprotokolls als PDF,</li>
+  <li>Verfolgung der Mängel bis zur Beseitigung samt Nachweis für den Kunden,</li>
+  <li>Überwachung der Prüftermine, Erinnerungen, Kalenderexport und Datensicherung.</li>
+</ul>
+<p>Die App läuft vollständig lokal auf Ihrem Rechner – ohne Internet, ohne Konto und ohne Cloud. Alle Daten bleiben auf dem Rechner und werden auf Wunsch zusätzlich auf einen USB-Stick oder ein Netzlaufwerk gesichert.</p>
+
+<h3>Begriffe</h3>
+<table>
+<tr><th style="width:32%">Begriff</th><th>Bedeutung in dieser App</th></tr>
+<tr><td>Regalanlage (Anlage)</td><td>Eine zusammengehörige Regaleinrichtung bei einem Kunden, z. B. „Palettenregal Halle 1, Gang 1–4“. Jede Prüfung gehört zu genau einer Anlage.</td></tr>
+<tr><td>Kunde (Betreiber)</td><td>Das Unternehmen, das die Regalanlage betreibt und die Prüfung beauftragt.</td></tr>
+<tr><td>Regalverantwortliche/r</td><td>Die Person beim Kunden, die für die Sicherheit der Lagereinrichtung verantwortlich ist (in der Norm „PRSES“ – Person Responsible for Storage Equipment Safety).</td></tr>
+<tr><td>Prüfer/in</td><td>Sie selbst als fachkundige bzw. befähigte Person (TRBS 1203), die die Experteninspektion durchführt.</td></tr>
+<tr><td>Prüfung</td><td>Eine Inspektion einer Anlage an einem Datum. Sie ist zunächst ein <b>Entwurf</b> und wird mit der Unterschrift <b>abgeschlossen</b>.</td></tr>
+<tr><td>Prüfpunkt</td><td>Eine Zeile der Checkliste, bewertet mit „i. O.“, „Mangel“ oder „n. z.“ (nicht zutreffend).</td></tr>
+<tr><td>Mangel</td><td>Ein festgestellter Schaden mit Ort, Bauteil, Beschreibung, Ampel, Maßnahme, Frist und Fotos.</td></tr>
+<tr><td>Ampel</td><td>Bewertung nach DIN EN 15635: Grün = überwachen, Gelb = instandsetzen (≤ 4 Wochen), Rot = sofort sperren.</td></tr>
+<tr><td>Prüfrunde</td><td>Mehrere Prüfungen, die gemeinsam an einem Tag angelegt und abgearbeitet werden – meist alle fälligen Anlagen eines Kunden.</td></tr>
+<tr><td>Nachprüfung</td><td>Folgeprüfung nach einer Instandsetzung, in die die offenen Mängel der Vorprüfung übernommen werden.</td></tr>
+<tr><td>Altprotokoll</td><td>Eine übernommene ältere Prüfung mit angehängtem Originaldokument.</td></tr>
+</table>
+
+<h3>Systemvoraussetzungen</h3>
+<ul>
+  <li>Linux Mint (entwickelt und getestet mit Cinnamon), Ubuntu oder Debian – jeweils in einer aktuellen Version,</li>
+  <li>Python 3, GTK 3 und WebKitGTK – sie werden bei der Installation automatisch mitinstalliert, falls sie fehlen,</li>
+  <li>empfohlen (ebenfalls automatisch): <code>libnotify-bin</code> für Erinnerungen und <code>zenity</code> für die Ordnerauswahl,</li>
+  <li>für die Installation einmalig das eigene Benutzerpasswort (Administratorrechte).</li>
+</ul>
+
+<h3>Über dieses Handbuch</h3>
+<p>Das Handbuch beschreibt die Programmversion <b>{{VERSION}}</b>. Es wird mit jeder neuen Version fortgeführt; die Änderungen je Version stehen im <b>Anhang C</b>. Die Abbildungen zeigen Beispieldaten der fiktiven Firma „Musterlager GmbH“. Bezeichnungen von Schaltflächen und Feldern sind im Text <span class="ui">so hervorgehoben</span>, Tasten als <kbd>Taste</kbd>.</p>
+<p>Sie öffnen dieses Handbuch jederzeit in der App über <span class="ui">Norm-Hilfe › Handbuch öffnen</span> oder <span class="ui">Einstellungen › Handbuch öffnen</span> – oder ohne die App zu starten per Rechtsklick auf das Programmsymbol im Anwendungsmenü › <span class="ui">Handbuch öffnen</span>. Die Datei liegt unter <code>/opt/regalpruefung/app/handbuch.pdf</code>.</p>
+
+<!-- ===================================================================== -->
+<h2>Installation und Start</h2>
+
+<h3>Installieren</h3>
+<ol class="schritte">
+  <li>Die Installationsdatei <code>regalpruefung_{{VERSION}}_all.deb</code> im Dateimanager doppelklicken. Es öffnet sich die Paketinstallation.</li>
+  <li><span class="ui">Installieren</span> bzw. <span class="ui">Paket installieren</span> wählen und mit dem eigenen Passwort bestätigen. Fehlende Systempakete werden automatisch mitinstalliert.</li>
+  <li>Die App erscheint im Anwendungsmenü unter <b>Büro › Regalprüfung</b>.</li>
+</ol>
+<p>Alternativ im Terminal: <code>sudo apt install ./regalpruefung_{{VERSION}}_all.deb</code></p>
+<p>Das Paket installiert das Programm nach <code>/opt/regalpruefung/</code> und legt Menüeintrag, Programmsymbole, den Befehl <code>regalpruefung</code> und einen Eintrag in der Anwendungsverwaltung an. Ihre Daten werden dabei nie verändert – sie liegen für jeden Benutzer getrennt in seinem persönlichen Ordner.</p>
+<p><b>Verknüpfung auf dem Schreibtisch:</b> Im Anwendungsmenü mit der rechten Maustaste auf „Regalprüfung“ klicken und <span class="ui">Zum Schreibtisch hinzufügen</span> wählen. Eine Verknüpfung aus einer früheren Installation wird automatisch übernommen.</p>
+<p><b>Umstieg von einer früheren Version</b> (bis 1.25, installiert mit <code>install.sh</code>): einfach das Paket installieren. Alte Menüeinträge und Symbole werden entfernt, beim ersten Start räumt die App die alte Programmkopie auf und startet den Dienst in der neuen Version. Alle Daten bleiben unverändert.</p>
+
+<h3>Starten und Beenden</h3>
+<p>Starten Sie die App über das Anwendungsmenü, die Schreibtisch-Verknüpfung oder im Terminal mit <code>regalpruefung</code>. Beim Start wird im Hintergrund ein kleiner lokaler Dienst gestartet (nur auf diesem Rechner erreichbar, Adresse <code>127.0.0.1:8615</code>), danach öffnet sich das Programmfenster.</p>
+<ul>
+  <li>Ein zweiter Start holt das bereits offene Fenster nach vorn, statt ein weiteres zu öffnen.</li>
+  <li>Beenden Sie die App über das Schließen-Kreuz oder <kbd>Strg</kbd>+<kbd>Q</kbd>. Vor dem Schließen wird die letzte Eingabe gespeichert.</li>
+  <li>Der Hintergrunddienst beendet sich 15 Minuten nach dem Schließen des Fensters von selbst.</li>
+</ul>
+
+<h3>Tastenkürzel des Programmfensters</h3>
+<table>
+<tr><th style="width:32%">Taste</th><th>Wirkung</th></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>R</kbd> oder <kbd>F5</kbd></td><td>Ansicht neu laden</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>+</kbd> / <kbd>Strg</kbd>+<kbd>−</kbd> / <kbd>Strg</kbd>+<kbd>0</kbd></td><td>Vergrößern / Verkleinern / Originalgröße</td></tr>
+<tr><td><kbd>F11</kbd></td><td>Vollbild ein/aus</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>P</kbd></td><td>Aktuelle Ansicht drucken</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>Q</kbd> oder <kbd>Strg</kbd>+<kbd>W</kbd></td><td>App beenden</td></tr>
+<tr><td><kbd>Strg</kbd>+<kbd>V</kbd></td><td>Im Mangel-Dialog: Foto aus der Zwischenablage einfügen</td></tr>
+</table>
+<p>Die Tastatursteuerung der Checkliste ist in Abschnitt „Checkliste“ (Kapitel <i>Prüfung durchführen</i>) beschrieben.</p>
+
+<h3>Aktualisieren</h3>
+<p>Die neue Installationsdatei doppelklicken und installieren – die Paketinstallation erkennt die vorhandene Version und aktualisiert sie. Alle Anlagen, Prüfungen, Fotos und Einstellungen bleiben erhalten. Ist die App während der Aktualisierung geöffnet, wird ihr Hintergrunddienst beendet; starten Sie die App danach einfach neu (Eingaben sind zu diesem Zeitpunkt bereits gespeichert). Die installierte Version sehen Sie unten links in der Fußzeile der App (z. B. „Regalprüfung v{{VERSION}}“).</p>
+
+<h3>Deinstallieren</h3>
+<p>In der Anwendungsverwaltung bzw. Paketverwaltung „regalpruefung“ entfernen oder im Terminal <code>sudo apt remove regalpruefung</code> eingeben. Programm, Menüeintrag, Schreibtisch-Verknüpfung und Autostart der Erinnerung werden entfernt; <b>Ihre Daten bleiben erhalten</b> und stehen nach einer Neuinstallation wieder zur Verfügung. Wenn Sie auch die Daten löschen wollen, entfernen Sie danach den Ordner <code>~/.local/share/regalpruefung/</code> – vorher unbedingt eine Komplettsicherung anlegen.</p>
+
+<h3>Wo liegen die Daten?</h3>
+<table>
+<tr><th style="width:42%">Ordner</th><th>Inhalt</th></tr>
+<tr><td><code>~/.local/share/regalpruefung/</code></td><td>Datenordner: <code>db.json</code> (alle Anlagen, Prüfungen, Mängel, Einstellungen), <code>files/</code> (Fotos, Original-PDFs), <code>backups/</code> (tägliche Sicherung der Datenbank, 60 Tage)</td></tr>
+<tr><td><code>~/Dokumente/Regalprüfung/</code></td><td>Export-Ordner: PDF-Protokolle, Belastungsschilder, CSV-Dateien, Kalenderdatei, Komplettsicherungen, Unterordner <code>Protokolle/</code> (automatische Ablage)</td></tr>
+<tr><td><code>/opt/regalpruefung/</code></td><td>Programmdateien (aus dem Paket, nur lesbar), Start über <code>/usr/bin/regalpruefung</code></td></tr>
+<tr><td><code>~/.local/state/regalpruefung/</code></td><td>Protokolldateien des Dienstes (<code>server.log</code>, <code>fenster.log</code>) für die Fehlersuche</td></tr>
+</table>
+<p>Datenordner und Export-Ordner öffnen Sie direkt aus der App: <span class="ui">Einstellungen › Lokale Daten › Datenordner öffnen</span> bzw. <span class="ui">Export-Ordner öffnen</span>.</p>
+
+<!-- ===================================================================== -->
+<h2>Die Bedienoberfläche</h2>
+
+<h3>Aufbau des Fensters</h3>
+<p>Das Fenster ist in drei Bereiche gegliedert:</p>
+<ul>
+  <li><b>Kopfzeile</b> (oben): links das Programmlogo mit dem Namen „Regalprüfung“, in der Mitte die Hauptnavigation, rechts der Umschalter für Hell/Dunkel (Symbol ◐) und die Speicheranzeige.</li>
+  <li><b>Inhaltsbereich</b> (Mitte): die jeweils gewählte Ansicht. Unterseiten zeigen oben eine Schaltfläche <span class="ui">← Zurück zu …</span>.</li>
+  <li><b>Fußzeile</b> (unten): Programmversion und Copyright-Hinweis.</li>
+</ul>
+<figure><img src="bilder/01_uebersicht.jpg" alt=""><figcaption>Hauptansicht „Übersicht“ mit Kopfzeile, Kennzahlen und Anlagenliste</figcaption></figure>
+
+<h3>Hauptnavigation</h3>
+<table>
+<tr><th style="width:22%">Eintrag</th><th>Inhalt</th></tr>
+<tr><td><span class="ui">Übersicht</span></td><td>Kennzahlen, Hinweise und alle Regalanlagen nach Standort (Kapitel 4)</td></tr>
+<tr><td><span class="ui">Kunden</span></td><td>Kundenübersicht mit Ansprechpartner, Anlagen, nächstem Termin und offenen Mängeln (Abschnitt „Kundenübersicht“ in Kapitel 5)</td></tr>
+<tr><td><span class="ui">Prüfungen</span></td><td>Laufende Prüfungen und Prüfrunden, vergangene Prüfungen und die Prüfplanung (Kapitel 9)</td></tr>
+<tr><td><span class="ui">Mängel</span></td><td>Offene Mängel aller Anlagen mit Ampelfilter (Kapitel 7)</td></tr>
+<tr><td><span class="ui">Norm-Hilfe</span></td><td>Ampelsystem, Grenzwerte, Prüfarten und Intervalle zum Nachschlagen (Kapitel 11)</td></tr>
+<tr><td><span class="ui">Einstellungen</span></td><td>Prüferdaten, Grenzwerte, Mängelvorlagen, Ablage, Sicherung, Erinnerung, Darstellung (Kapitel 13)</td></tr>
+</table>
+
+<h3>Speichern</h3>
+<p>Es gibt <b>keine Speichern-Schaltfläche</b> für Prüfungen: Jede Eingabe wird automatisch gespeichert – Auswahlfelder sofort, Texteingaben kurz nach dem Tippen bzw. beim Verlassen des Feldes. Die Anzeige rechts oben zeigt den Zustand:</p>
+<ul>
+  <li><b>Gespeichert</b> (grüner Punkt) – alles ist auf der Festplatte,</li>
+  <li><b>Ungespeichert</b> / <b>Speichert …</b> – eine Änderung wird gerade geschrieben.</li>
+</ul>
+<p>Ausnahmen mit eigener Schaltfläche sind die Stammdaten einer Anlage (<span class="ui">Änderungen speichern</span>), der Mangel-Dialog (<span class="ui">Übernehmen</span>) und die Einstellungen (<span class="ui">Einstellungen speichern</span>).</p>
+<p><b>Nichts geht verloren:</b> Wechseln Sie mit ungespeicherten Änderungen an einer Regalanlage oder in den Einstellungen in eine andere Ansicht, fragt die App nach: <span class="ui">Speichern</span> (speichert und wechselt), <span class="ui">Verwerfen</span> oder <span class="ui">Zurück zum Formular</span>. Dasselbe fragt das Programm beim Schließen des Fensters. <span class="ui">Abbrechen</span> im Formular verwirft die Änderungen ohne Rückfrage.</p>
+<p>Ist eine Kundenauswahl aktiv (siehe „Mehrere Kunden“), zeigt die Kopfzeile den Speicherzustand nur als farbigen Punkt; den Text sehen Sie, wenn Sie mit der Maus darauf zeigen.</p>
+
+<h3>Hell- und Dunkelmodus</h3>
+<p>Mit dem Symbol ◐ in der Kopfzeile wechseln Sie zwischen <b>Automatisch</b> (folgt dem Betriebssystem), <b>Hell</b> und <b>Dunkel</b>. Dieselbe Auswahl gibt es unter <span class="ui">Einstellungen › Darstellung</span>. Die Titelleiste des Fensters passt sich an. PDF-Protokolle und Ausdrucke sind immer hell.</p>
+<figure class="klein"><img src="bilder/24_dunkel.jpg" alt=""><figcaption>Übersicht im Dunkelmodus</figcaption></figure>
+
+<h3>Rückmeldungen und Bestätigungen</h3>
+<p>Kurze Meldungen (z. B. „PDF gespeichert“) erscheinen am unteren Bildrand und verschwinden nach einigen Sekunden. Löschvorgänge fragen immer nach: Nach einem Klick auf <span class="ui">… löschen</span> erscheint <span class="ui">Ja, löschen</span> / <span class="ui">Nein</span>. Gelbe Hinweisbalken weisen auf offene Aufgaben hin, z. B. „Entwurf. Noch offen: 3 Prüfpunkte bewerten, unterschreiben …“.</p>
+
+<!-- ===================================================================== -->
+<h2>Übersicht</h2>
+<p>Die Übersicht ist die Startseite. Sie zeigt auf einen Blick, wo Handlungsbedarf besteht.</p>
+
+<h3>Kennzahlen</h3>
+<p>Vier Kacheln fassen den Stand aller Anlagen in Betrieb zusammen. Jede Kachel ist anklickbar und führt zur passenden Liste:</p>
+<table>
+<tr><th style="width:24%">Kachel</th><th>Bedeutung</th><th style="width:28%">Klick führt zu</th></tr>
+<tr><td>Regalanlagen</td><td>Anzahl der Anlagen in Betrieb (und außer Betrieb)</td><td>Liste aller Anlagen</td></tr>
+<tr><td>Offen Rot</td><td>Offene Mängel der Stufe Rot – sofort sperren</td><td>Mängel, gefiltert auf Rot</td></tr>
+<tr><td>Offen Gelb</td><td>Offene Mängel der Stufe Gelb – innerhalb von 4 Wochen beheben</td><td>Mängel, gefiltert auf Gelb</td></tr>
+<tr><td>Prüfung fällig</td><td>Anlagen, deren nächste Prüfung in 30 Tagen ansteht, überfällig ist oder die noch nie geprüft wurden</td><td>Liste „Fällige Prüfungen“</td></tr>
+</table>
+
+<h3>Hinweisbalken</h3>
+<ul>
+  <li><b>Anlagen fällig</b> – fällige Anlagen ohne laufende Prüfung, mit <span class="ui">Ansehen</span> und <span class="ui">Prüfrunde starten</span>.</li>
+  <li><b>Zweitsicherung</b> – erinnert, solange keine automatische Zweitsicherung eingerichtet ist (Kapitel 14).</li>
+  <li><b>Betreiber-Unterschrift nachreichen</b> – Prüfungen, bei denen die Betreiber-Unterschrift übersprungen wurde; jede Schaltfläche öffnet direkt den Abschluss der Prüfung.</li>
+  <li><b>Stammdaten unvollständig</b> – es fehlen Pflichtangaben für das Protokoll; <span class="ui">Ansehen</span> öffnet den Datencheck (Kapitel 12).</li>
+  <li><b>Prüfungen laufen</b> – Anzahl der Entwürfe und Prüfrunden; ein Klick öffnet den Reiter „Prüfungen“.</li>
+</ul>
+
+<h3>Anlagenliste</h3>
+<p>Darunter stehen alle Anlagen in Betrieb, gruppiert nach <b>Kunde · Standort</b>. Jede Zeile zeigt Name, Regaltyp, Halle und das Datum der letzten Prüfung sowie rechts Kennzeichen: Anzahl offener roter und gelber Mängel und die Fälligkeit: „Nächste 15.09.2027“ (grün), „Fällig 12.11.2026“ (innerhalb von 30 Tagen, gelb), „Überfällig seit 30 T.“ oder „Noch nie geprüft“ (rot). Ein Klick öffnet die Anlage. Anlagen, die außer Betrieb sind, stehen gesammelt in einem eigenen Abschnitt am Ende.</p>
+
+<h3>Liste „Fällige Prüfungen“</h3>
+<p>Über die Kachel <span class="ui">Prüfung fällig</span> gelangen Sie zur Anlagenliste mit den Filtern <span class="ui">In Betrieb</span>, <span class="ui">Fällig</span>, <span class="ui">Mit offenen Mängeln</span> und <span class="ui">Außer Betrieb</span>. In dieser Liste kann jede Prüfung direkt gestartet oder fortgesetzt werden; mit <span class="ui">Prüfrunde starten</span> legen Sie mehrere auf einmal an.</p>
+<figure><img src="bilder/02_liste_faellig.jpg" alt=""><figcaption>Liste der fälligen Prüfungen mit Direktstart</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h2>Regalanlagen</h2>
+
+<h3>Anlage anlegen</h3>
+<ol class="schritte">
+  <li>In der Übersicht <span class="ui">+ Regalanlage anlegen</span> wählen.</li>
+  <li>Die Stammdaten ausfüllen – mindestens die <b>Bezeichnung</b> (Pflichtfeld).</li>
+  <li>Mit <span class="ui">Anlage anlegen</span> speichern.</li>
+</ol>
+<p>Beim Feld <b>Kunde (Betreiber)</b> schlägt die App bereits bekannte Kunden vor. Wählen Sie einen vorhandenen Kunden, werden Anschrift und Telefon/E-Mail automatisch übernommen, sofern die Felder noch leer sind.</p>
+
+<h3>Stammdaten</h3>
+<figure><img src="bilder/04_anlage_bearbeiten.jpg" alt=""><figcaption>Stammdaten einer Anlage bearbeiten</figcaption></figure>
+<table>
+<tr><th style="width:30%">Bereich / Feld</th><th>Hinweis</th></tr>
+<tr><td colspan="2"><b>Kunde</b></td></tr>
+<tr><td>Kunde (Betreiber)</td><td>Firma des Kunden; steht im Protokollkopf. Pflichtangabe im Datencheck.</td></tr>
+<tr><td>Anschrift Kunde, Telefon / E-Mail</td><td>Kontaktdaten des Kunden; die Anschrift ist Pflichtangabe.</td></tr>
+<tr><td>Ansprechpartner beim Kunden</td><td>Wird als Vorschlag für den Namen bei der Betreiber-Unterschrift genutzt, wenn keine Regalverantwortliche Person eingetragen ist.</td></tr>
+<tr><td>Regalverantwortliche/r</td><td>Person mit Verantwortung für die Sicherheit der Regale (PRSES); Pflichtangabe.</td></tr>
+<tr><td colspan="2"><b>Regalanlage</b></td></tr>
+<tr><td>Bezeichnung *</td><td>Eindeutiger Name, z. B. „Palettenregal Halle 2, Gang 1–6“. Er erscheint in Listen und Dateinamen. Gibt es beim selben Kunden schon eine Anlage gleichen Namens, warnt die App beim Speichern (zweites Tippen speichert trotzdem); in der Protokoll-Ablage bekommt die zweite Anlage dann den Bereich als Zusatz im Ordnernamen, damit sich nichts überschreibt.</td></tr>
+<tr><td>Regaltyp</td><td>Auswahl: Palettenregal, Fachbodenregal, Kragarmregal, Einfahr-/Durchfahrregal, Durchlaufregal, Verschieberegal, Mehrgeschossanlage / Bühne, Sonstiges.</td></tr>
+<tr><td>Standort, Halle / Bereich</td><td>Standort (Adresse) bildet zusammen mit dem Kunden die Gruppierung der Listen; der Teil von „Halle“ vor einem „/“ gilt als Gebäude.</td></tr>
+<tr><td>Hersteller / System, Baujahr</td><td>z. B. „SSI Schäfer PR 600“, 2014; Pflichtangaben.</td></tr>
+<tr><td>Gänge, Anzahl Felder, Ebenen</td><td>Umfang der Anlage.</td></tr>
+<tr><td>Zul. Fachlast / Feldlast (kg)</td><td>Laut Herstellerunterlagen; Pflicht für Protokoll und Belastungsschild.</td></tr>
+<tr><td>Betriebsstatus</td><td>„In Betrieb“ oder „Außer Betrieb“. Außer Betrieb gesetzte Anlagen erscheinen nicht mehr bei Fälligkeiten, offenen Mängeln und Erinnerungen; ihre Historie bleibt erhalten.</td></tr>
+<tr><td colspan="2"><b>Belastungsschild</b> (laut Hersteller)</td></tr>
+<tr><td>Max. Ladeeinheit, Ladeeinheiten je Fach</td><td>Gewicht und Anzahl der Ladeeinheiten pro Fach.</td></tr>
+<tr><td>Höhe 1. Ebene H1, Abstand der Ebenen a (mm)</td><td>Konfiguration für das Schild.</td></tr>
+<tr><td colspan="2"><b>Technische Daten</b></td></tr>
+<tr><td>Lieferant, Auftragsnummer, Typ, Profile, Feldbreite, Knicklänge, Regalhöhe, Regaltiefe, Lagerplätze</td><td>Freie Angaben; nur ausgefüllte Felder werden in der Anlage angezeigt.</td></tr>
+<tr><td>Notizen</td><td>Freitext. Enthält er „nicht mehr produziert“ oder „nicht mehr vertrieben“, zeigt die Anlage einen Warnhinweis zur Ersatzteilversorgung.</td></tr>
+</table>
+<p>Zahlen dürfen mit Tausenderpunkt und Komma eingegeben werden („3.000“, „9,5“).</p>
+<h4>Kundendaten für alle Anlagen eines Kunden übernehmen</h4>
+<p>Anschrift, Telefon/E-Mail, Ansprechpartner und Regalverantwortliche/r gehören zum Kunden. Ändern oder ergänzen Sie diese Angaben bei einer Anlage, bietet die App nach dem Speichern an, sie für <b>alle weiteren Anlagen desselben Kunden</b> (gleicher Eintrag im Feld „Kunde (Betreiber)“) zu übernehmen: <span class="ui">Ja, für alle … Anlagen übernehmen</span> bzw. <span class="ui">Nein, nur diese Anlage</span>. So tragen Sie z. B. die regalverantwortliche Person einmal statt für jede Anlage einzeln ein.</p>
+
+<h3>Mehrere Kunden</h3>
+<p>Jede Regalanlage gehört über das Feld <b>Kunde (Betreiber)</b> zu einem Kunden – mit eigener Anschrift, eigenem Ansprechpartner und eigener regalverantwortlicher Person. Ihre <b>eigenen</b> Daten als Prüfer/in (Firma, Anschrift, Qualifikation) stehen dagegen nur einmal unter <span class="ui">Einstellungen › Prüfer</span>; sie gelten für alle Kunden.</p>
+<p>Sobald mindestens zwei Kunden eingetragen sind, erscheint oben rechts neben dem Menü die Auswahl <b>Alle Kunden</b>. Wählen Sie dort einen Kunden, zeigen <b>Übersicht, Anlagenlisten, Prüfungen und Mängel</b> nur noch dessen Anlagen; die Überschrift trägt dann den Zusatz „Kunde: …“, und das Auswahlfeld ist farbig umrandet. Eine Prüfrunde bietet nur die fälligen Anlagen dieses Kunden an, und <span class="ui">+ Regalanlage anlegen</span> übernimmt Kunde, Anschrift und Ansprechpartner gleich in die neue Anlage. Die Auswahl bleibt beim nächsten Start erhalten; mit „Alle Kunden“ sehen Sie wieder alles.</p>
+<div class="tipp">Den Kundennamen bei allen Anlagen eines Kunden genau gleich schreiben (die App schlägt bekannte Kunden vor) – sonst erscheint er zweimal in der Auswahl.</div>
+
+<h3>Kundenübersicht</h3>
+<p>Der Menüpunkt <span class="ui">Kunden</span> zeigt alle Kunden auf einen Blick – je Kunde Anschrift, Ansprechpartner, Kontakt und regalverantwortliche Person sowie die Kennzahlen <b>Anlagen in Betrieb</b>, <b>letzte Prüfung</b>, <b>nächster Termin</b>, <b>fällig in 30 Tagen</b> (davon überfällig) und <b>offene Mängel Rot/Gelb</b>. Überfällige Termine sind rot, bald fällige gelb hervorgehoben.</p>
+<figure><img src="bilder/30_kunden.jpg" alt=""><figcaption>Kundenübersicht</figcaption></figure>
+<ul>
+  <li><span class="ui">Anlagen zeigen</span> wählt den Kunden oben in der Kundenauswahl und öffnet die Übersicht mit seinen Anlagen.</li>
+  <li><span class="ui">Prüfplanung</span> öffnet die Prüfplanung nur für diesen Kunden.</li>
+  <li><span class="ui">E-Mail</span> (wenn eine E-Mail-Adresse hinterlegt ist) öffnet eine neue Mail an den Kunden.</li>
+</ul>
+<p>Die Kundendaten selbst pflegen Sie in den Regalanlagen (siehe oben).</p>
+
+<h3>Anlagenansicht</h3>
+<p>Die Anlagenansicht zeigt die Stammdaten, das Belastungsschild, die offenen Mängel aus der letzten Prüfung und die Prüfhistorie (die letzten vier Prüfungen, mit <span class="ui">Alle … Prüfungen anzeigen</span> die vollständige Liste). Oben rechts startet <span class="ui">+ Prüfung starten</span> eine neue Prüfung.</p>
+<figure><img src="bilder/03_anlage.jpg" alt=""><figcaption>Anlagenansicht mit Stammdaten und Belastungsschild</figcaption></figure>
+<p>Automatische Hinweise in der Anlagenansicht:</p>
+<ul>
+  <li><b>Prüflücke</b> – liegen zwischen zwei abgeschlossenen Experteninspektionen mehr als ca. 13,5 Monate, wird der Zeitraum genannt (die Norm fordert höchstens 12 Monate).</li>
+  <li><b>Regaltyp wird nicht mehr produziert</b> – siehe Notizen.</li>
+  <li><b>Außer Betrieb</b> – die Anlage ist stillgelegt.</li>
+</ul>
+
+<h3>Belastungsschild drucken</h3>
+<p>Aus den Belastungsangaben erzeugt die App ein Belastungsschild als PDF zum Ausdrucken und Laminieren. Wählen Sie im Kasten <b>Belastungsschild</b> das Format (<b>A4 quer</b> oder <b>A5 quer</b>) und die Anzahl (1 bis 30 Schilder in einer Datei) und klicken Sie auf <span class="ui">Belastungsschild (PDF)</span>. Die Schaltfläche ist nur aktiv, wenn Fach- und Feldlast eingetragen sind.</p>
+<figure class="halb"><img src="bilder/27_belastungsschild.jpg" alt=""><figcaption>Belastungsschild (A4 quer) mit Fachlast, Feldlast, Ladeeinheit und Konfiguration</figcaption></figure>
+<p>Das Schild enthält Fachlast (je Fachebene), Feldlast (je Feld zwischen zwei Rahmen), Ladeeinheit mit der Anzahl je Fach, eine schematische Darstellung mit H1 und a, Hersteller, Baujahr, Betreiber, Bereich, Ebenen sowie die Hinweise „Konfiguration nicht ohne Freigabe des Herstellers ändern“ und „Schäden sofort melden an: …“ (Regalverantwortliche/r). Die Datei heißt <code>Belastungsschild_&lt;Anlage&gt;_A4.pdf</code> und liegt im Export-Ordner.</p>
+<div class="wichtig">Werte für das Belastungsschild immer aus den Unterlagen des Herstellers übernehmen.</div>
+
+<h3>Prüfplakette mit QR-Code</h3>
+<p>Die Prüfplakette ist <b>optional</b> – etwa für Kunden, die eine Plakette mit QR-Code wünschen. Sie wird erst sichtbar, wenn Sie unter <span class="ui">Einstellungen › Prüfplaketten anzeigen</span> „Ein“ wählen und speichern; bei „Aus“ (Voreinstellung) verschwinden die Plakettenkästen in Regalanlage und Prüfrunde. Die Prüf-Nr. im Protokoll bleibt in beiden Fällen.</p>
+<p>Statt gekaufter Prüfsiegel drucken Sie die Prüfplakette selbst. Sie zeigt groß den Monat der nächsten Prüfung, die Ergebnis-Ampel, Anlage, Prüfdatum, Prüfer und die <b>Prüf-Nr.</b> (z. B. „RP-2026-VSXC7L“) – dieselbe Nummer steht im Prüfprotokoll unter „Prüfung“. Der <b>QR-Code</b> enthält den Prüfstatus als Klartext:</p>
+<p class="mono" style="margin-left:12pt;font-size:8pt;line-height:1.35">Regalprüfung DIN EN 15635<br>Anlage: Palettenregal Halle 1 – Gang 1–4<br>Betreiber: Musterlager GmbH<br>Geprüft: 12.11.2026 – Gelb (3 Mängel)<br>Nächste Prüfung: 11/2027<br>Prüfer: Maximilian Baumbach<br>Kontakt: 0171 0000000 · info@example.de<br>Prüf-Nr.: RP-2026-VSXC7L</p>
+<figure><img src="bilder/28_pruefplakette.jpg" alt=""><figcaption>Prüfplakette als Aufkleber (70 × 42,3 mm), Ausschnitt aus dem A4-Bogen</figcaption></figure>
+<h4>Wie funktioniert der QR-Code?</h4>
+<ul>
+  <li>Der Prüfstatus steckt <b>im QR-Code selbst</b>. Es gibt keine Internetadresse, keinen Server und kein Konto – der Betreiber braucht keine App von Ihnen. Jede Handy-Kamera bzw. jede QR-Scanner-App zeigt den Text an, auch ohne Netz in der Halle.</li>
+  <li>Der Inhalt gilt für den Stand <b>beim Druck</b> – wie bei jeder Plakette. Nach der nächsten Prüfung drucken Sie eine neue.</li>
+  <li>Echtheit: Die Prüf-Nr. auf der Plakette und im QR-Code muss mit der Prüf-Nr. im Prüfprotokoll beim Betreiber übereinstimmen.</li>
+  <li>Bei Ergebnis Rot weist die App beim Druck darauf hin; die Plakette zeigt dann „Rot – gesperrt“.</li>
+</ul>
+<h4>Drucken</h4>
+<ol class="schritte">
+  <li>In der Anlagenansicht im Kasten <b>Prüfplakette mit QR-Code</b> das Format wählen: <b>Aufkleber 70 × 42,3 mm</b> (A4-Etikettenbogen mit 21 Etiketten, 3 × 7) oder <b>Schild A6 quer</b> (zum Laminieren oder für eine Klarsichttasche).</li>
+  <li>Anzahl wählen und bei angebrochenem Etikettenbogen die <b>erste freie Position</b> („ab Etikett 5“).</li>
+  <li><span class="ui">Prüfplakette (PDF)</span> – die Datei liegt im Export-Ordner. Drucken mit <b>100 % / „Tatsächliche Größe“</b>, nicht „An Seite anpassen“.</li>
+</ol>
+<p>In einer Prüfrunde erzeugt <span class="ui">Prüfplaketten (PDF)</span> eine Plakette für jede abgeschlossene Prüfung der Runde auf einem Bogen. Die Plakette steht zur Verfügung, sobald eine Prüfung der Anlage abgeschlossen ist; Grundlage ist immer die letzte abgeschlossene Prüfung.</p>
+<figure class="klein"><img src="bilder/29_pruefplakette_a6.jpg" alt=""><figcaption>Prüfplakette als Schild A6 quer</figcaption></figure>
+<div class="tipp">Für den Einsatz am Regal wetterfeste Folienetiketten (Polyester) für Laserdrucker im Format 70 × 42,3 mm verwenden. Vor dem ersten großen Druck einen Probedruck auf Normalpapier machen und den QR-Code mit zwei, drei Handys testen (Android-Kamera, iPhone-Kamera bzw. Code-Scanner). Plaketten gut sichtbar an der Stirnseite des Regals anbringen, z. B. in der Nähe des Belastungsschilds.</div>
+
+<h3>Anlage bearbeiten und löschen</h3>
+<p><span class="ui">Stammdaten bearbeiten</span> öffnet das Formular; <span class="ui">Änderungen speichern</span> übernimmt, <span class="ui">Abbrechen</span> verwirft. Aus einer laufenden Prüfung gelangen Sie mit <span class="ui">Anlage bearbeiten</span> (Reiter Kopfdaten) direkt dorthin und anschließend zurück.</p>
+<p>Ganz unten in der Anlagenansicht löscht <span class="ui">Anlage löschen</span> die Anlage <b>endgültig mit allen Prüfungen und Fotos</b>. Laden Sie vorher die Protokolle herunter, die Sie aufbewahren müssen. Für stillgelegte Anlagen ist „Außer Betrieb“ meist die bessere Wahl.</p>
+
+<!-- ===================================================================== -->
+<h2>Prüfung durchführen</h2>
+
+<h3>Prüfung starten</h3>
+<p>Eine Prüfung starten Sie in der Anlagenansicht mit <span class="ui">+ Prüfung starten</span>, in der Liste der fälligen Prüfungen oder gesammelt als Prüfrunde (Kapitel 8). Läuft für die Anlage bereits ein Entwurf, wird er stattdessen geöffnet – pro Anlage gibt es höchstens eine laufende Prüfung.</p>
+<p>Die neue Prüfung wird vorbelegt mit:</p>
+<ul>
+  <li>Prüfdatum = heute, Art „Experteninspektion (jährlich)“, nächste Prüfung = Prüfdatum + 12 Monate,</li>
+  <li>Prüfer, Qualifikation, Normgrundlage und Checklisten-Umfang aus den Einstellungen,</li>
+  <li>allen <b>noch offenen Mängeln der letzten Prüfung</b> (gekennzeichnet „aus Vorprüfung“),</li>
+  <li>den <b>Messpunkten der letzten Prüfung</b> mit dem damaligen Messwert als Vorwert,</li>
+  <li>den Prüfpunkten, die bei der letzten eigenen Prüfung <b>„n. z.“</b> (nicht zutreffend) waren – wieder als „n. z.“ vorbelegt und mit „n. z. wie Vorprüfung“ gekennzeichnet. Antippen von „n. z.“ bestätigt, eine andere Bewertung ersetzt den Vorschlag.</li>
+</ul>
+<p>Die Prüfung ist in fünf Reiter gegliedert: <b>1 Kopfdaten · 2 Checkliste · 3 Messungen · 4 Mängel · 5 Abschluss</b>. Die Reiterbeschriftung zeigt den Fortschritt (z. B. „Checkliste 24/32“, „Mängel 3“). Solange die Prüfung ein Entwurf ist, nennt ein gelber Balken die noch offenen Schritte; <span class="ui">Zum Abschluss</span> springt direkt zum letzten Reiter.</p>
+
+<h3>Kopfdaten</h3>
+<figure><img src="bilder/06_pruefung_kopf.jpg" alt=""><figcaption>Reiter „Kopfdaten“ einer neuen Prüfung</figcaption></figure>
+<table>
+<tr><th style="width:30%">Feld</th><th>Hinweis</th></tr>
+<tr><td>Prüfdatum</td><td>Datum der Begehung. Ein leeres Prüfdatum wird nicht übernommen – der bisherige Wert bleibt.</td></tr>
+<tr><td>Art der Prüfung</td><td>Experteninspektion (jährlich), Experteninspektion (extern), Inspektion durch Regalverantwortliche/n, Sichtkontrolle, Nachprüfung nach Instandsetzung, Prüfung nach Schadensereignis, Abnahme vor Inbetriebnahme, Abnahme nach Instandsetzung.</td></tr>
+<tr><td>Prüfer/in, Qualifikation</td><td>Aus den Einstellungen; für diese Prüfung änderbar.</td></tr>
+<tr><td>Anwesend (Betreiber)</td><td>Wer seitens des Kunden teilgenommen hat.</td></tr>
+<tr><td>Geprüfter Bereich</td><td>Umfang, z. B. „Gang 1–4, alle Felder“.</td></tr>
+<tr><td>Grundlage</td><td>Normgrundlage für das Protokoll.</td></tr>
+<tr><td>Bemerkungen zum Ablauf</td><td>Freitext, erscheint im Protokoll.</td></tr>
+</table>
+<p>Darunter stehen zur Kontrolle die wichtigsten Anlagendaten.</p>
+
+<h3>Checkliste</h3>
+<p>Die Checkliste enthält die Prüfpunkte der Experteninspektion, gegliedert in Gruppen. Jeder Punkt wird bewertet mit:</p>
+<ul>
+  <li><b>i. O.</b> – in Ordnung,</li>
+  <li><b>Mangel</b> – ein Schaden wurde festgestellt; ist zu diesem Punkt noch kein Mangel erfasst, öffnet sich sofort der Mangel-Dialog. Außerdem erscheinen ein Bemerkungsfeld und <span class="ui">+ Mangel</span> für weitere Mängel,</li>
+  <li><b>n. z.</b> – nicht zutreffend (z. B. kein Anfahrschutz vorgesehen).</li>
+</ul>
+<figure><img src="bilder/07_checkliste.jpg" alt=""><figcaption>Checkliste mit Umfangswahl, Fortschrittsbalken und Bewertung je Prüfpunkt</figcaption></figure>
+<h4>Umfang: vollständig oder kurz</h4>
+<p>Ein erneuter Klick auf die bereits gewählte Bewertung hebt sie wieder auf.</p>
+<p>Oben wählen Sie zwischen <span class="ui">Vollständig (32)</span> – die Prüfpunkte der Experteninspektion in den Gruppen A bis G – und <span class="ui">Kurz (9)</span> – neun Sichtprüfpunkte für eine kurze Sichtkontrolle. Für die jährliche Experteninspektion nach DIN EN 15635 bleibt die vollständige Checkliste der Maßstab. Die Voreinstellung für neue Prüfungen legen Sie in den Einstellungen fest. Beide Listen stehen in Anhang A.</p>
+<h4>Schnell ausfüllen</h4>
+<ul>
+  <li><span class="ui">Alle offenen auf i. O.</span> setzt alle noch unbewerteten Punkte auf „i. O.“ – praktisch, nachdem die Mängel erfasst sind.</li>
+  <li>Hinter Prüfpunkten mit erfassten Mängeln steht deren Anzahl.</li>
+  <li>Eine Bemerkung kann zu jedem Punkt mit Mangel eingetragen werden; sie erscheint im Protokoll.</li>
+</ul>
+<h4>Bedienung mit der Tastatur</h4>
+<p>Ein Klick auf eine Gruppenüberschrift aktiviert die Tastatursteuerung; der gewählte Punkt ist farbig umrandet.</p>
+<table>
+<tr><th style="width:30%">Taste</th><th>Wirkung</th></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Vorheriger / nächster Prüfpunkt</td></tr>
+<tr><td><kbd>1</kbd></td><td>i. O. – und weiter zum nächsten Punkt</td></tr>
+<tr><td><kbd>2</kbd></td><td>Mangel – öffnet zugleich den Mangel-Dialog für diesen Prüfpunkt (die Auswahl bleibt auf dem Punkt)</td></tr>
+<tr><td><kbd>3</kbd></td><td>n. z. – und weiter</td></tr>
+<tr><td><kbd>Leertaste</kbd></td><td>Zum nächsten Prüfpunkt springen</td></tr>
+</table>
+
+<h3>Messungen</h3>
+<p>Im Reiter <b>Messungen</b> erfassen Sie Messpunkte mit Ort und Bezugsmaß – ausdrücklich auch dann, wenn alles in Ordnung ist. So entsteht ein Messprotokoll mit Verlauf über die Jahre.</p>
+<figure><img src="bilder/10_messungen.jpg" alt=""><figcaption>Reiter „Messungen“ mit Lotmessung und Traversendurchbiegung</figcaption></figure>
+<ul>
+  <li><span class="ui">+ Lotmessung</span> bzw. <span class="ui">+ Traverse</span> legt einen neuen Messpunkt P1, P2 … an.</li>
+  <li>Je Messpunkt: Messart, Gang, Regal/Zeile, Feld/Ständer, Bezugsmaß (Höhe H bzw. Spannweite L in mm) und Messwert.</li>
+  <li>Messarten: Lotabweichung, Traversendurchbiegung unter Last, bleibende Traversenverformung, Ständerbiegung Front/Seite, Strebenbiegung.</li>
+  <li>Sofort nach der Eingabe erscheinen zulässiger Wert, Ampel und – bei Folgeprüfungen – der <b>Vorwert</b> der letzten Prüfung mit der Veränderung.</li>
+  <li>Liegt eine Messung über dem Grenzwert, übernimmt <span class="ui">Als Mangel erfassen</span> den Messpunkt mit Ort, Messwert und Ampel in einen neuen Mangel.</li>
+  <li><span class="ui">Entfernen</span> löscht einen Messpunkt.</li>
+</ul>
+<p>Bei der nächsten Prüfung derselben Anlage werden alle Messpunkte mit leerem Messwert übernommen – Sie müssen nur noch neu messen.</p>
+
+<h3>Mängel erfassen</h3>
+<p>Einen Mangel erfassen Sie über <span class="ui">+ Mangel</span> in der Checkliste (dann ist der Prüfpunkt schon zugeordnet), mit der Taste <kbd>2</kbd> oder im Reiter <b>Mängel</b> über <span class="ui">+ Mangel erfassen</span>. Es öffnet sich der Mangel-Dialog.</p>
+<figure><img src="bilder/08_mangel_dialog.jpg" alt=""><figcaption>Mangel-Dialog, oberer Teil: Vorlagen, Ort, Bauteil, Messung</figcaption></figure>
+<h4>Vorlagen – häufige Mängel</h4>
+<p>Oben stehen Ihre Mängelvorlagen, sortiert nach Häufigkeit (mit „3× bisher“). Ein Klick übernimmt Bauteil, Schadenstext, Prüfpunkt und Maßnahme sowie – falls noch keine Bewertung gewählt ist – die Ampel der Vorlage samt Frist. Die Vorlagen pflegen Sie in den Einstellungen (Abschnitt „Mängelvorlagen“).</p>
+<h4>Felder</h4>
+<table>
+<tr><th style="width:30%">Feld</th><th>Hinweis</th></tr>
+<tr><td>Gang, Regal / Zeile, Feld, Ebene</td><td>Genauer Ort des Schadens; erscheint als „Gang 2 · Regal B · Feld 7 · Ebene 0“.</td></tr>
+<tr><td>Bauteil</td><td>Auswahl aus der Bauteilliste (Anhang B).</td></tr>
+<tr><td>Zugehöriger Prüfpunkt</td><td>Verknüpft den Mangel mit der Checkliste.</td></tr>
+<tr><td>Schadensbeschreibung</td><td>z. B. „Anfahrschaden, Profil eingedrückt“.</td></tr>
+<tr><td>Messart, Messwert, Bezugsmaß</td><td>Für den Ampel-Vorschlag (siehe unten).</td></tr>
+<tr><td>Bewertung</td><td>Grün „Überwachen“, Gelb „Instandsetzen“, Rot „Sofort sperren“.</td></tr>
+<tr><td>Maßnahme</td><td>Wird bei der Wahl der Ampel mit einem Standardtext vorbelegt, solange Sie keinen eigenen Text eingetragen haben.</td></tr>
+<tr><td>Frist</td><td>Wird vorgeschlagen: Rot = Prüfdatum (sofort), Gelb = Prüfdatum + 28 Tage.</td></tr>
+<tr><td>Status</td><td>Offen oder Erledigt (Kapitel 7).</td></tr>
+<tr><td>Fotos</td><td>Beliebig viele Fotos, siehe unten.</td></tr>
+</table>
+<h4>Messung und Ampel-Vorschlag</h4>
+<p>Wählen Sie eine Messart und tragen Sie den Messwert ein (bei Lot und Traverse zusätzlich das Bezugsmaß). Die App berechnet den Grenzwert und schlägt die Ampel vor, z. B. „Gelb – Grenzwert 5 mm auf 1 m, Rot ab mehr als 10 mm. Gemessen 8 mm.“ Mit <span class="ui">Vorschlag übernehmen</span> wird die Bewertung gesetzt. Ohne Messung wählen Sie die Stufe nach Sichtbefund. Die Grenzwerte erläutert Kapitel 11.</p>
+<figure><img src="bilder/09_mangel_dialog_unten.jpg" alt=""><figcaption>Mangel-Dialog, unterer Teil: Bewertung, Maßnahme, Frist und Fotos</figcaption></figure>
+<h4>Fotos hinzufügen</h4>
+<ul>
+  <li><span class="ui">Foto aufnehmen / hochladen</span> – Dateiauswahl, mehrere Bilder auf einmal möglich,</li>
+  <li><b>Ziehen und Ablegen</b> – Bilder aus dem Dateimanager in den Dialog ziehen,</li>
+  <li><b>Einfügen</b> – ein Bild in der Zwischenablage mit <kbd>Strg</kbd>+<kbd>V</kbd> einfügen (z. B. ein Bildschirmausschnitt).</li>
+</ul>
+<p>Fotos werden automatisch auf höchstens 1600 Pixel verkleinert und platzsparend gespeichert. Das × auf einem Vorschaubild entfernt es. Mit <span class="ui">Übernehmen</span> speichern Sie den Mangel, <span class="ui">Mangel löschen</span> entfernt ihn nach Rückfrage.</p>
+
+<h3>Reiter Mängel</h3>
+<p>Der Reiter listet alle Mängel der Prüfung, sortiert nach Ampel (Rot zuerst) und Nummer, mit Zählern je Stufe. Jede Zeile zeigt Nummer (M1, M2 …), Bauteil, Schaden, Ort, Messwert, Frist (rot markiert, wenn überschritten) und Vorschaubilder. Ein Klick öffnet den Mangel-Dialog. <span class="ui">Nachweis Mängelbeseitigung (PDF)</span> erzeugt den Nachweis (Kapitel 7).</p>
+<figure><img src="bilder/11_maengel_tab.jpg" alt=""><figcaption>Reiter „Mängel“ einer Prüfung</figcaption></figure>
+
+<h3>Abschluss und Unterschriften</h3>
+<p>Der Reiter <b>Abschluss</b> zeigt oben das <b>Gesamtergebnis</b> als Ampel. Es ergibt sich aus dem schwersten offenen Mangel: ein offener roter Mangel → Rot, sonst ein gelber → Gelb, sonst Grün („ohne Befund“ bzw. „nur Beobachtungspunkte“). Darunter steht die <b>Aussage im Protokoll</b>, z. B. „Es bestehen keine Einwände gegen einen sicheren Betrieb, wenn alle Mängel und Schäden umgehend durch den Betreiber beseitigt werden.“</p>
+<figure><img src="bilder/12_abschluss.jpg" alt=""><figcaption>Reiter „Abschluss“ mit Gesamtergebnis, nächster Prüfung und Fazit</figcaption></figure>
+<table>
+<tr><th style="width:30%">Feld</th><th>Hinweis</th></tr>
+<tr><td>Nächste Experteninspektion</td><td>Vorbelegt mit Prüfdatum + 12 Monate; bestimmt Fälligkeit, Erinnerung und Kalendereintrag. Liegt der Termin nicht nach dem Prüfdatum, erscheint ein Warnhinweis.</td></tr>
+<tr><td>Prüfplakette</td><td>z. B. „Plakette 2027 angebracht“.</td></tr>
+<tr><td>Fazit / Hinweise an den Betreiber</td><td>Freitext, erscheint hervorgehoben im Protokoll.</td></tr>
+</table>
+<h4>Unterschrift Prüfer/in (Pflicht)</h4>
+<p>Ist unter <span class="ui">Einstellungen › Meine Unterschrift</span> eine Unterschrift hinterlegt, genügt ein Klick auf <span class="ui">Mit meiner Unterschrift unterschreiben</span>. Ohne hinterlegte Unterschrift – oder wenn Sie lieber von Hand unterschreiben – gilt:</p>
+<p>Unterschreiben Sie mit Maus, Touchpad, Stift oder Finger im Feld und tippen Sie auf <span class="ui">Unterschrift übernehmen</span>. <span class="ui">Feld leeren</span> beginnt neu. Nach der Übernahme werden Unterschrift, Name und Datum angezeigt; solange die Prüfung offen ist, lässt sie sich mit <span class="ui">Unterschrift entfernen</span> wieder löschen.</p>
+<h4>Unterschrift Betreiber / Regalverantwortliche/r (freiwillig)</h4>
+<p>Der Betreiber bestätigt mit seiner Unterschrift, dass er Prüfergebnis und Mängel zur Kenntnis genommen hat. Der Name ist mit der regalverantwortlichen Person bzw. dem Ansprechpartner der Anlage vorbelegt. Die Betreiber-Unterschrift kann auch <b>nach</b> dem Abschluss noch ergänzt werden.</p>
+<p><b>Überspringen – später nachreichen:</b> Ist der Betreiber nicht anwesend, tippen Sie auf <span class="ui">Überspringen – später nachreichen</span>. Die Prüfung wird vermerkt („Übersprungen – die Unterschrift des Betreibers wird nachgereicht“) und kann ganz normal abgeschlossen werden; im Protokoll steht beim Betreiber „Unterschrift wird nachgereicht“. Solange die Unterschrift fehlt, erinnert ein Hinweis in der Übersicht daran (Kapitel 4). Zum Nachreichen die Prüfung öffnen, <span class="ui">Jetzt unterschreiben lassen</span> tippen, Name eintragen, unterschreiben und <span class="ui">Unterschrift übernehmen</span>. Ist die Prüfung schon abgeschlossen, ersetzt die App das abgelegte Protokoll automatisch durch die Fassung mit Unterschrift.</p>
+<p><span class="ui">Feld leeren</span> löscht eine noch nicht übernommene Unterschrift im jeweiligen Feld, damit neu unterschrieben werden kann.</p>
+<h4>Betreiber unterschreibt auf Papier</h4>
+<p>Unterschreibt der Betreiber das ausgedruckte Protokoll auf Papier, tippen Sie auf <span class="ui">Auf Papier unterschrieben …</span> (auch nach dem Abschluss und nach „Überspringen“ möglich). Tragen Sie Name und Datum der Unterschrift ein und hängen Sie optional einen <b>Nachweis</b> an – einen Scan oder ein Foto des unterschriebenen Blatts oder eine PDF-Datei. Mit <span class="ui">Bestätigen</span> vermerkt die App „Auf Papier unterschrieben von … am …“; im PDF-Protokoll steht beim Betreiber „Kenntnisnahme Betreiber: Name, Datum (auf Papier)“ und „Unterschrift auf Papier geleistet – Nachweis hinterlegt“. Der Hinweis „Betreiber-Unterschrift nachreichen“ entfällt.</p>
+<div class="wichtig">Das Hochladen eines Nachweises allein gilt noch nicht als Bestätigung – Sie bestätigen mit Name und Datum, dass der Betreiber unterschrieben hat. Laden Sie einen Nachweis hoch, solange die Betreiber-Unterschrift noch fehlt, öffnet die App deshalb gleich das Bestätigungsformular. In der Übersicht sind solche Prüfungen im Hinweis „Betreiber-Unterschrift nachreichen“ mit „Nachweis da – bestätigen“ markiert; ein Tipp darauf öffnet direkt das Bestätigungsformular. Prüfungen einer Prüfrunde erscheinen dort als eine Schaltfläche für die ganze Runde. Fehlt in einer Prüfrunde noch die Betreiber-Unterschrift, steht zusätzlich ganz oben in der Rundenansicht der Hinweis „Betreiber-Unterschrift fehlt“ mit <span class="ui">Auf Papier unterschrieben …</span> und <span class="ui">Zur Unterschrift ↓</span>.</div>
+<div class="wichtig">Der Nachweis wird nur als Dokument zum Protokoll abgelegt. Die App schneidet keine Unterschrift daraus aus und verwendet sie nirgends weiter.</div>
+<p>Unter <b>Nachweise</b> lassen sich jederzeit weitere Dokumente anhängen (<span class="ui">+ Nachweis hinzufügen</span>), mit <span class="ui">Öffnen</span> im passenden Programm ansehen oder mit <span class="ui">Entfernen</span> (zweimal tippen) wieder löschen. Ist die automatische Ablage eingeschaltet, legt die App jeden Nachweis neben dem Protokoll ab: <code>Nachweis_Betreiber_&lt;Anlage&gt;_&lt;Datum&gt;_&lt;Kennung&gt;.jpg/.pdf</code>. Bereits abgelegte Kopien bleiben auch nach dem Entfernen im Ablage-Ordner und können dort von Hand gelöscht werden. <span class="ui">Bestätigung zurücknehmen</span> hebt die Papier-Bestätigung wieder auf; angehängte Nachweise bleiben erhalten.</p>
+<figure class="klein"><img src="bilder/12b_unterschriften.jpg" alt=""><figcaption>Übernommene Unterschriften von Prüfer und Betreiber</figcaption></figure>
+<h4>Prüfung abschließen</h4>
+<p><span class="ui">Prüfung abschließen</span> prüft zuerst:</p>
+<ul>
+  <li>Ist die Prüfer-Unterschrift übernommen? Wenn nicht, springt die App zum Unterschriftsfeld.</li>
+  <li>Sind alle Prüfpunkte bewertet? Wenn nicht, erscheint ein Hinweis; ein zweiter Klick schließt trotzdem ab.</li>
+</ul>
+<p>Danach ist die Prüfung <b>abgeschlossen</b>: das Ergebnis wird festgeschrieben, Änderungen sind gesperrt, das PDF trägt keinen Entwurf-Vermerk mehr und – bei eingeschalteter Ablage – wird das Protokoll automatisch abgelegt (Kapitel 7). Mängel können weiterhin als erledigt markiert werden.</p>
+<figure class="mittel"><img src="bilder/12c_abschluss_unten.jpg" alt=""><figcaption>Unterer Teil des Abschlusses mit den Schaltflächen</figcaption></figure>
+<p>Weitere Schaltflächen: <span class="ui">PDF-Protokoll speichern</span>, <span class="ui">Nachweis Mängelbeseitigung</span>, <span class="ui">Prüfung löschen</span> (nach Rückfrage, endgültig) und bei abgeschlossenen Prüfungen <span class="ui">Prüfung wieder öffnen</span>, um nachträglich zu korrigieren, sowie <span class="ui">Nachprüfung starten</span> für eine Folgeprüfung (Kapitel 7). Nach erneutem Abschluss ersetzt das neue Protokoll das alte in der Ablage.</p>
+
+<h3>Das Prüfprotokoll (PDF)</h3>
+<p><b>Per E-Mail senden:</b> Im Abschluss einer Prüfung öffnet <span class="ui">Per E-Mail senden</span> Ihr E-Mail-Programm (z. B. Thunderbird) mit fertigem Betreff, einem kurzen Anschreiben (Ergebnis, offene Mängel, nächster Termin, Ihre Grußzeile) und dem <b>PDF-Protokoll als Anhang</b>. Als Empfänger wird die E-Mail-Adresse aus den Kundendaten der Anlage eingesetzt (Feld „Telefon / E-Mail Kunde“ oder „Ansprechpartner“). Sie prüfen die Mail und senden sie selbst ab. Übernimmt Ihr Mailprogramm den Anhang nicht, liegt das PDF im Export-Ordner bzw. in der Ablage.</p>
+<p><span class="ui">PDF-Protokoll</span> (oben rechts in jeder Prüfung) bzw. <span class="ui">PDF-Protokoll speichern</span> erzeugt das Protokoll und legt es im Export-Ordner ab (<code>Regalpruefung_&lt;Anlage&gt;_&lt;Datum&gt;.pdf</code>). Ein Entwurf trägt quer den Vermerk „ENTWURF – nicht abgeschlossen“.</p>
+<figure class="halb"><img src="bilder/25_protokoll_s1.jpg" alt=""><figcaption>Prüfprotokoll, Seite 1: Kopf, Stammdaten zweispaltig, Ergebnis, Mängelliste und Prüfpunkte</figcaption></figure>
+<p>Das Protokoll ist kompakt aufgebaut und umfasst in der Regel <b>höchstens zwei Seiten</b>: Stammdaten in zwei Spalten, die Prüfpunkte zweispaltig in kleiner Schrift, Fotos drei nebeneinander. Nur bei sehr vielen Mängeln oder Fotos kann es länger werden. <b>Fast leere Seiten gibt es nicht:</b> Stünde auf der letzten Seite nur noch der Unterschriftsblock, setzt die App das Protokoll automatisch etwas dichter, sodass es auf eine Seite passt. Inhalt des Protokolls:</p>
+<ol>
+  <li><b>Kopf</b> mit Titel „Prüfprotokoll Regalinspektion“, Prüfer und Firma, Normgrundlage,</li>
+  <li><b>Kunde und Anlage</b>: Betreiber, Anschrift, Regalverantwortliche/r, Standort, Regaltyp, Hersteller, Baujahr, Fach- und Feldlast,</li>
+  <li><b>Prüfung</b>: Datum, Art, Prüfer/in, Qualifikation, Anwesende, geprüfter Bereich,</li>
+  <li><b>Gesamtergebnis</b> mit Ampel, Aussage, Fazit, nächster Prüfung und Plakette,</li>
+  <li><b>Mängelliste</b> mit Nummer, Ort, Bauteil/Schaden, Messwert, Ampel, Maßnahme und Frist,</li>
+  <li><b>Messprotokoll</b> mit allen Messpunkten, zulässigen Werten, Vorwerten und Ampel,</li>
+  <li><b>Prüfpunkte</b> (Checkliste) zweispaltig mit der Bewertung aller Punkte; Bemerkungen stehen direkt am Prüfpunkt („Bem.: …“),</li>
+  <li><b>Fotodokumentation</b> der Mängel, drei Fotos je Zeile,</li>
+  <li><b>Bestätigung</b> mit den Unterschriften von Prüfer/in und Betreiber.</li>
+</ol>
+<figure class="halb"><img src="bilder/26_protokoll_s2.jpg" alt=""><figcaption>Prüfprotokoll, Seite 2: Fotodokumentation und Unterschriften</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h2>Nach der Prüfung</h2>
+
+<h3>Mängelverfolgung</h3>
+<p>Die Ansicht <span class="ui">Mängel</span> in der Hauptnavigation sammelt die offenen Mängel aller Anlagen in Betrieb – jeweils aus der letzten Prüfung einer Anlage. Sie sind nach Ampel und Frist sortiert und mit <span class="ui">Alle</span>, <span class="ui">Rot</span>, <span class="ui">Gelb</span>, <span class="ui">Grün</span> filterbar. Ein Klick öffnet den Mangel; <span class="ui">Zur Prüfung vom …</span> springt in die zugehörige Prüfung. <span class="ui">Als CSV speichern</span> exportiert die Liste für Excel (<code>Offene_Maengel_&lt;Datum&gt;.csv</code>).</p>
+<figure><img src="bilder/14_maengel.jpg" alt=""><figcaption>Offene Mängel aller Anlagen</figcaption></figure>
+
+<h3>Mangel als erledigt markieren</h3>
+<p>Ist ein Mangel beseitigt, öffnen Sie ihn und setzen den <b>Status</b> auf <b>Erledigt</b> – das geht auch bei abgeschlossenen Prüfungen. Es erscheint der Bereich <b>Mängelbeseitigung</b>:</p>
+<ul>
+  <li><b>Beseitigt am</b> (vorbelegt mit heute), <b>Beseitigt durch</b> (z. B. Haustechnik, Firma),</li>
+  <li><b>Art der Beseitigung / Nachweis</b> (z. B. „Traverse getauscht“),</li>
+  <li><b>Fotos nach der Beseitigung</b> („nachher“) – per Schaltfläche oder Ziehen und Ablegen auf diesen Bereich.</li>
+</ul>
+<p>Erledigte Mängel erscheinen durchgestrichen mit „Erledigt am …“ und zählen nicht mehr zu den offenen Mängeln. Das festgeschriebene Ergebnis einer abgeschlossenen Prüfung bleibt unverändert.</p>
+
+<h3>Nachweis Mängelbeseitigung</h3>
+<p><span class="ui">Nachweis Mängelbeseitigung (PDF)</span> erstellt für den Kunden ein Dokument mit allen Mängeln der Prüfung, ihrem Status, den Angaben zur Beseitigung sowie den Fotos vorher und nachher (<code>Maengelbeseitigung_&lt;Anlage&gt;_&lt;Datum&gt;.pdf</code>).</p>
+
+<h3>Nachprüfung</h3>
+<p>Zu <b>jeder abgeschlossenen Prüfung</b> – auch zu grünen Prüfungen und Altprotokollen – lässt sich im Reiter Abschluss mit <span class="ui">Nachprüfung starten</span> eine Folgeprüfung anlegen. Ist eine Prüfung mit Gelb oder Rot abgeschlossen, weist zusätzlich ein Hinweis darauf hin (bei Rot ist die Nachprüfung zwingend erforderlich). Läuft für die Anlage bereits eine Prüfung, wird stattdessen diese geöffnet. Die Nachprüfung erhält die Art „Nachprüfung nach Instandsetzung“, den Vermerk „Nachprüfung zur Prüfung vom …“ als geprüften Bereich und alle <b>noch offenen Mängel</b> der Vorprüfung. Sie öffnet sich im Reiter Mängel; dort setzen Sie beseitigte Mängel auf erledigt und schließen wie gewohnt ab. Der Termin der nächsten Experteninspektion wird aus der Vorprüfung übernommen.</p>
+
+<h3>Automatische Protokoll-Ablage</h3>
+<p>Beim Abschließen legt die App das Protokoll zusätzlich automatisch als PDF im Export-Ordner ab – geordnet nach</p>
+<p class="mono" style="margin-left:12pt">Protokolle / &lt;Kunde&gt; / &lt;Anlage&gt; / &lt;Jahr&gt; / Pruefprotokoll_&lt;Anlage&gt;_&lt;Datum&gt;.pdf</p>
+<p>So ist jedes Protokoll auch ohne App greifbar. Wird eine Prüfung erneut abgeschlossen, ersetzt die neue Fassung die alte. Einstellungen dazu (Kapitel 13): Ablage <b>Ein/Aus</b>, <span class="ui">Alle vorhandenen Protokolle jetzt ablegen</span> (legt alle abgeschlossenen Prüfungen und die Originaldokumente der Altprotokolle nachträglich ab) und <span class="ui">Ablage öffnen</span>.</p>
+
+<!-- ===================================================================== -->
+<h2>Prüfrunden</h2>
+<p>Eine Prüfrunde fasst mehrere Prüfungen zusammen, die Sie an einem Tag bei einem oder mehreren Kunden durchführen.</p>
+
+<h3>Prüfrunde anlegen</h3>
+<ol class="schritte">
+  <li><span class="ui">Prüfrunde starten</span> wählen – in der Übersicht (Hinweisbalken), in der Liste der fälligen Prüfungen oder im Reiter „Prüfungen“.</li>
+  <li>Im Dialog das <b>Prüfdatum</b> wählen. Der Prüfer kommt aus den Einstellungen.</li>
+  <li>Die gewünschten Anlagen ankreuzen. Angeboten werden alle fälligen Anlagen, gruppiert nach Kunde und Standort; Anlagen mit laufender Prüfung sind gesperrt („läuft bereits“).</li>
+  <li><span class="ui">… Prüfungen anlegen</span> klicken.</li>
+</ol>
+<figure class="klein"><img src="bilder/16_pruefrunde_dialog.jpg" alt=""><figcaption>Dialog „Prüfrunde starten“</figcaption></figure>
+<p>Für jede gewählte Anlage wird eine Prüfung angelegt – genauso vorbelegt wie eine Einzelprüfung (offene Mängel und Messpunkte der Vorprüfung).</p>
+
+<h3>Prüfrunde abarbeiten</h3>
+<p>Die Ansicht der Prüfrunde zeigt einen Fortschrittsbalken („2/5 abgeschlossen“) und die Prüfungen nach Standort, jeweils mit Stand der Checkliste, Anzahl offener Mängel und Status. Ein Klick öffnet die Prüfung.</p>
+<p>In jeder Prüfung der Runde stehen oben <span class="ui">← Vorherige Anlage</span>, <span class="ui">Prüfrunde · 3/9</span> (zurück zur Übersicht der Runde) und <span class="ui">Nächste Anlage →</span>. Damit arbeiten Sie die Anlagen der Reihe nach ab; der gewählte Reiter (z. B. Checkliste) bleibt beim Wechsel erhalten.</p>
+<h3>Prüfungen gesammelt abschließen</h3>
+<p>Statt jede Prüfung einzeln zu unterschreiben und abzuschließen: <span class="ui">Alle fertigen mit meiner Unterschrift abschließen</span> oben in der Prüfrunde. Voraussetzung ist eine hinterlegte Unterschrift (<i>Einstellungen › Meine Unterschrift</i>, Kapitel 13).</p>
+<ol class="schritte">
+  <li>Die App zeigt, welche Prüfungen vollständig bewertet sind und abgeschlossen werden, und welche noch offene Prüfpunkte haben (diese bleiben Entwürfe; ein Klick führt direkt zur Checkliste).</li>
+  <li><span class="ui">… Prüfungen jetzt abschließen</span> unterschreibt alle fertigen Prüfungen mit Ihrer hinterlegten Unterschrift, schließt sie ab und legt die Protokolle in der Ablage ab.</li>
+</ol>
+<p>Ist danach die ganze Runde abgeschlossen, wird auch das Sammelprotokoll automatisch abgelegt (siehe unten).</p>
+<figure><img src="bilder/17_pruefrunde.jpg" alt=""><figcaption>Ansicht einer Prüfrunde</figcaption></figure>
+
+<h3>Betreiber-Unterschrift für das Sammelprotokoll</h3>
+<p>Unter der Anlagenliste der Prüfrunde steht der Kasten <b>Unterschrift Betreiber · &lt;Kunde&gt; – für das gesamte Sammelprotokoll</b>. Hier unterschreibt der Betreiber <b>einmal</b> für alle Anlagen der Runde – auch über mehrere Standorte hinweg –, statt bei jeder Prüfung einzeln. Umfasst eine Runde mehrere Kunden, gibt es je Kunde einen Kasten.</p>
+<ol class="schritte">
+  <li>Namen prüfen bzw. eintragen (vorbelegt mit der regalverantwortlichen Person der Anlage).</li>
+  <li>Im Feld unterschreiben lassen (<span class="ui">Feld leeren</span> beginnt neu) und <span class="ui">Unterschrift übernehmen</span> tippen.</li>
+</ol>
+<p>Die Unterschrift wird in <b>jede Prüfung dieses Kunden in der Runde</b> übernommen, die noch keine Betreiber-Unterschrift hat, und erscheint damit in jedem Einzelprotokoll („für das Sammelprotokoll der Prüfrunde“) sowie auf dem Deckblatt des Sammel-PDF. Bereits vorhandene eigene Unterschriften einzelner Prüfungen bleiben unverändert. Abgeschlossene Protokolle in der Ablage werden automatisch durch die Fassung mit Unterschrift ersetzt.</p>
+<p>Ist der Betreiber nicht anwesend, <span class="ui">Überspringen – später nachreichen</span> wählen; die Prüfungen erscheinen dann im Hinweis „Betreiber-Unterschrift nachreichen“ der Übersicht. Mit <span class="ui">Jetzt unterschreiben lassen</span> wird später nachgereicht. <span class="ui">Unterschrift entfernen</span> (zweimal tippen) nimmt diese Unterschrift aus allen betroffenen Prüfungen wieder heraus.</p>
+<p><b>Sammelunterschrift auf Papier:</b> Unterschreibt der Betreiber das ausgedruckte Sammelprotokoll auf Papier, tippen Sie im Kasten des Kunden auf <span class="ui">Auf Papier unterschrieben …</span>, tragen Name und Datum ein, hängen optional den Scan oder das Foto des unterschriebenen Deckblatts an und tippen auf <span class="ui">Bestätigen</span>. Die Bestätigung und der Nachweis werden <b>automatisch in alle Einzelprotokolle</b> dieses Kunden in der Runde übernommen, die noch keine Betreiber-Unterschrift haben. Deckblatt und Einzelprotokolle zeigen „(auf Papier)“; abgeschlossene Protokolle und das Sammelprotokoll werden neu abgelegt, der Nachweis liegt als <code>Nachweis_Betreiber_Pruefrunde_&lt;Datum&gt;_….pdf/.jpg</code> neben dem Sammelprotokoll. <span class="ui">Bestätigung zurücknehmen</span> (zweimal tippen) hebt sie für alle betroffenen Prüfungen wieder auf.</p>
+
+<h3>Sammel-PDF</h3>
+<p><span class="ui">Sammel-PDF (alle)</span> bzw. <span class="ui">Sammel-PDF Standort</span> erzeugt ein gemeinsames Dokument mit einem <b>Deckblatt</b> (alle Anlagen des Standorts mit Ergebnis-Ampel und Anzahl der Mängel) und anschließend den vollständigen Einzelprotokollen. Noch nicht abgeschlossene Prüfungen sind als Entwurf gekennzeichnet, unbewertete erscheinen als „offen“. Dateiname: <code>Sammelprotokoll_&lt;Standort&gt;_&lt;Datum&gt;.pdf</code>.</p>
+<p>Unter der Übersicht trägt das Deckblatt eine <b>Bestätigung</b>: Sind alle Prüfungen abgeschlossen, bestätigt der Text die Prüfung nach DIN EN 15635 mit Verweis auf die Einzelprotokolle, darunter stehen links Ihre Unterschrift (die unter <i>Einstellungen › Meine Unterschrift</i> hinterlegte, sonst die aus den Prüfungen) mit Name und Datum und rechts die Unterschrift des Betreibers (je Kunde eine) bzw. der Vermerk „Unterschrift wird nachgereicht“. Die Bestätigung steht direkt unter der Übersicht auf dem Deckblatt; nur wenn der Platz nicht reicht, auf der Folgeseite. Solange noch Prüfungen offen sind, steht dort „ENTWURF“ ohne Prüfer-Unterschrift.</p>
+<p>Diese eine Bestätigung gilt für alle enthaltenen Anlagen: Die Einzelprotokolle <b>im Sammel-PDF</b> haben deshalb keine eigenen Unterschriftsfelder, sondern in den Prüfungsdaten die Zeile „Bestätigung: Unterschriften von Prüfer/in und Betreiber auf dem Deckblatt (Seite 1)“. So beginnt jede Anlage direkt auf einer neuen Seite, ohne leere Zwischenseiten – bei den üblichen Anlagen genau eine Seite je Anlage. Einzeln gespeicherte Protokolle (Schaltfläche <span class="ui">PDF-Protokoll</span> in der Prüfung und die automatische Ablage) enthalten weiterhin die Unterschriften.</p>
+
+<p><span class="ui">Sammel-PDF per E-Mail</span> in der Prüfrunde erstellt das Sammelprotokoll und öffnet Ihr E-Mail-Programm mit dem PDF als Anhang – bei einer Runde für einen einzigen Kunden mit dessen E-Mail-Adresse als Empfänger.</p>
+
+<h3>Sammelprotokoll nachdrucken</h3>
+<p>Sind alle Prüfungen einer Runde abgeschlossen, verschwindet die Runde aus „Prüfungen › Aktuell“. Sie finden sie unter <span class="ui">Prüfungen › Vergangen</span> im Abschnitt <b>Abgeschlossene Prüfrunden</b> (neueste zuerst; Gebäude-Filter und Suche wirken auch hier):</p>
+<ul>
+  <li><span class="ui">Sammel-PDF</span> erzeugt das Sammelprotokoll aller Standorte direkt neu – mit dem aktuellen Stand, also auch mit nachgereichten Unterschriften und als erledigt markierten Mängeln.</li>
+  <li>Ein Klick auf die Zeile öffnet die Prüfrunde; dort gibt es zusätzlich <span class="ui">Sammel-PDF Standort</span> für einzelne Standorte.</li>
+</ul>
+<p>Alternativ führt in jeder Prüfung der Runde die Schaltfläche <span class="ui">Teil der Prüfrunde</span> oben rechts zur Prüfrunde. Das neue PDF wird im Export-Ordner gespeichert und <b>ersetzt</b> eine vorhandene Datei gleichen Namens – es gibt also keine Kopien mit „(2)“, „(3)“.</p>
+<h3>Automatische Ablage des Sammelprotokolls</h3>
+<p>Sobald die letzte Prüfung einer Runde abgeschlossen ist, legt die App das vollständige Sammelprotokoll (alle Standorte) automatisch ab unter</p>
+<p class="mono" style="margin-left:12pt">Protokolle / &lt;Kunde&gt; / Pruefrunden / &lt;Jahr&gt; / Sammelprotokoll_Pruefrunde_&lt;Datum&gt;.pdf</p>
+<p>Wird später noch etwas geändert – z. B. die Betreiber-Unterschrift nachgereicht oder das Sammel-PDF neu erzeugt –, ersetzt die App die abgelegte Fassung durch die aktuelle. Voraussetzung ist die eingeschaltete Protokoll-Ablage (Einstellungen).</p>
+
+<!-- ===================================================================== -->
+<h2>Reiter Prüfungen</h2>
+
+<h3>Aktuelle Prüfungen</h3>
+<p>Der Bereich <span class="ui">Aktuell</span> zeigt alle laufenden Prüfungen: zuerst die Prüfrunden mit Fortschritt, dann einzelne Prüfungen in Arbeit, gruppiert nach Standort – jeweils mit Stand der Checkliste, offenen Mängeln und ob bereits unterschrieben wurde. Sind weitere Anlagen fällig, weist ein Balken darauf hin.</p>
+
+<h3>Vergangene Prüfungen</h3>
+<p>Der Bereich <span class="ui">Vergangen</span> listet oben die <b>abgeschlossenen Prüfrunden</b> (mit Schaltfläche <span class="ui">Sammel-PDF</span> zum Nachdrucken, Kapitel 8) und darunter alle abgeschlossenen Prüfungen einschließlich der Altprotokolle.</p>
+<ul>
+  <li><b>Gruppieren nach</b>: „Gebäude und Anlage“ (mit Zeitraum je Anlage) oder „Jahr“,</li>
+  <li><b>Gebäude</b>: Filter auf ein Gebäude,</li>
+  <li><b>Suche</b>: nach Anlage, Gebäude, Art, Prüfer oder Datum.</li>
+</ul>
+<figure><img src="bilder/15_pruefungen_vergangen.jpg" alt=""><figcaption>Vergangene Prüfungen, gruppiert nach Gebäude und Anlage</figcaption></figure>
+<p>Jede Zeile zeigt Datum, Art, Prüfer, Anzahl der Mängel (davon offen) und die Ergebnis-Ampel.</p>
+
+<h3>Prüfplanung – nächste 12 Monate</h3>
+<p><span class="ui">Prüfplanung</span> (oben im Reiter Prüfungen oder in der Kundenübersicht) zeigt, welche Experteninspektionen in welchem Monat fällig werden – vom laufenden Monat bis zwölf Monate voraus, zuerst die <b>überfälligen</b> und die <b>noch nie geprüften</b> Anlagen. Grundlage ist die „Nächste Experteninspektion“ der letzten abgeschlossenen Prüfung. Je Anlage stehen Fälligkeit, Kunde, Standort, letzte Prüfung mit Ergebnis und offene Mängel; ein Klick auf den Namen öffnet die Anlage. Monate ohne Fälligkeit werden unten zusammengefasst.</p>
+<figure><img src="bilder/31_pruefplanung.jpg" alt=""><figcaption>Prüfplanung für die nächsten zwölf Monate</figcaption></figure>
+<p><span class="ui">Als PDF</span> erzeugt eine Terminliste zum Abstimmen mit dem Kunden (<code>Pruefplanung_&lt;Datum&gt;.pdf</code> im Export-Ordner), <span class="ui">Als CSV</span> eine Tabelle für Excel oder LibreOffice. Ist oben ein Kunde ausgewählt, gilt die Planung nur für ihn (Dateiname mit Kundennamen).</p>
+
+<!-- ===================================================================== -->
+<h2>Altprotokolle</h2>
+<p>Ältere Prüfungen, die mit ihren Originaldokumenten (PDF) in die App übernommen wurden, sind in allen Listen mit dem Kennzeichen <b>Altprotokoll</b> versehen und zählen bei Prüfhistorie, Prüflücken, Fälligkeit und offenen Mängeln wie eigene Prüfungen.</p>
+<ul>
+  <li>Ein Hinweisbalken nennt die Herkunft; <span class="ui">↓ Dokumentname</span> öffnet das <b>Originaldokument</b>. Maßgeblich ist immer das Original mit Unterschrift.</li>
+  <li>Das Ergebnis stammt aus dem Originalprotokoll („Gesamtergebnis laut Originalprotokoll“), ebenso die Aussage.</li>
+  <li>Die Checkliste wurde aus dem Original abgeleitet: Punkte ohne Befund als i. O., festgestellte Mängel als Mangel, nicht abgedeckte Punkte als n. z.</li>
+  <li>Die Mängel tragen ggf. die Originalkategorie („Original: …“) und können wie alle Mängel als erledigt markiert werden.</li>
+  <li>Unterschrift: „siehe Originaldokument“.</li>
+</ul>
+<p>Mit <span class="ui">Alle vorhandenen Protokolle jetzt ablegen</span> (Einstellungen) werden auch die Originaldokumente in die Protokoll-Ablage kopiert.</p>
+
+<!-- ===================================================================== -->
+<h2>Ampelsystem und Grenzwerte</h2>
+
+<h3>Die drei Stufen</h3>
+<table>
+<tr><th style="width:17%">Stufe</th><th style="width:20%">Bedeutung</th><th>Maßnahme</th><th style="width:16%">Frist (Vorschlag)</th></tr>
+<tr><td><span class="amp g">Grün</span></td><td>Überwachen</td><td>Schaden unterhalb des Grenzwerts. Bauteil weiter nutzbar, bei der nächsten Inspektion erneut prüfen.</td><td>keine</td></tr>
+<tr><td><span class="amp y">Gelb</span></td><td>Instandsetzen</td><td>Gefährdung. Nach Entladen nicht wieder beladen, Instandsetzung zeitnah (spätestens 4 Wochen), sonst wie Rot.</td><td>Prüfdatum + 28 Tage</td></tr>
+<tr><td><span class="amp r">Rot</span></td><td>Sofort sperren</td><td>Sehr ernste Gefährdung. Bereich sofort entladen und absperren, Nutzung erst nach Instandsetzung.</td><td>sofort (Prüfdatum)</td></tr>
+</table>
+
+<h3>Grenzwerte für Verformungen</h3>
+<p>Voreingestellt sind die Werte nach DIN EN 15635 Anhang A für Standardprofile, gemessen mit einer 1 m langen Messlatte an der Innenseite des Profils, Schaden in der Mitte:</p>
+<table>
+<tr><th>Bauteil / Richtung</th><th>Grün bis</th><th>Gelb bis</th><th>Rot ab</th></tr>
+<tr><td>Ständer, Biegung in Traversenrichtung (Front)</td><td>5 mm</td><td>10 mm</td><td>&gt; 10 mm</td></tr>
+<tr><td>Ständer, Biegung in Rahmenebene (Seite)</td><td>3 mm</td><td>6 mm</td><td>&gt; 6 mm</td></tr>
+<tr><td>Diagonal- und Horizontalstreben</td><td>10 mm</td><td>20 mm</td><td>&gt; 20 mm</td></tr>
+</table>
+<p>Rot gilt ab mehr als dem doppelten Grenzwert. Für Lot und Traversen gelten Grenzwerte im Verhältnis zum Bezugsmaß:</p>
+<table>
+<tr><th style="width:38%">Messart</th><th>Zulässig</th><th style="width:30%">Bewertung</th></tr>
+<tr><td>Ständer: Lotabweichung</td><td>H / 200 (H = Höhe in mm)</td><td>darüber Gelb; Rot nach Einschätzung</td></tr>
+<tr><td>Traverse: Durchbiegung unter Last</td><td>L / 200 (L = Spannweite in mm)</td><td>darüber Gelb</td></tr>
+<tr><td>Traverse: bleibende Verformung (entladen)</td><td>20 % von L / 200</td><td>darüber Gelb, Hersteller hinzuziehen</td></tr>
+</table>
+<p>Beispiel: Ständerhöhe H = 6000 mm → zulässige Lotabweichung 30 mm. Spannweite L = 2700 mm → zulässige Durchbiegung 13,5 mm, bleibende Verformung 2,7 mm.</p>
+<div class="hinweis">Risse, Brüche und Schäden an Traversenverbindern sind unabhängig vom Messwert mindestens Gelb, in der Regel Rot. Für Sonderprofile gelten die Herstellerangaben – passen Sie dann die Grenzwerte in den Einstellungen an.</div>
+
+<h3>Norm-Hilfe</h3>
+<p>Die Ansicht <span class="ui">Norm-Hilfe</span> fasst Ampelsystem, Grenzwerte (mit Ihren aktuellen Einstellungen), Prüfarten und Intervalle sowie Aufbewahrungspflichten zum Nachschlagen vor Ort zusammen:</p>
+<ul>
+  <li><b>Sofortmeldung</b> – alle Beschäftigten, bei jedem erkannten Schaden an die/den Regalverantwortliche/n,</li>
+  <li><b>Sichtkontrolle / Inspektion</b> – Regalverantwortliche/r des Kunden, wöchentlich oder nach Gefährdungsbeurteilung,</li>
+  <li><b>Experteninspektion</b> – fachkundige / befähigte Person (TRBS 1203), mindestens alle 12 Monate,</li>
+  <li><b>Aufbewahrung</b> – Prüfaufzeichnungen mindestens bis zur nächsten Prüfung (BetrSichV § 14 Abs. 7), nach Instandsetzungen empfohlen für die gesamte Nutzungsdauer.</li>
+</ul>
+<p>Über <span class="ui">Handbuch öffnen</span> rufen Sie von hier dieses Handbuch auf.</p>
+<figure><img src="bilder/23_norm_hilfe.jpg" alt=""><figcaption>Norm-Hilfe</figcaption></figure>
+<div class="wichtig">Die Norm-Hilfe fasst die Norm zusammen und ersetzt sie nicht. Maßgeblich sind der Normtext in der gültigen Fassung und die Herstellerangaben.</div>
+
+<!-- ===================================================================== -->
+<h2>Datencheck</h2>
+<p>Ein Protokoll ist nur so gut wie seine Stammdaten. Der Datencheck listet, welche Pflichtangaben fehlen. Er öffnet sich über den Hinweisbalken <b>Stammdaten unvollständig</b> in der Übersicht.</p>
+<figure><img src="bilder/18_datencheck.jpg" alt=""><figcaption>Datencheck mit fehlenden Angaben je Anlage</figcaption></figure>
+<table>
+<tr><th style="width:25%">Bereich</th><th>Geprüfte Pflichtangaben</th></tr>
+<tr><td>Prüferangaben</td><td>Prüfer/in, Firma / Prüfdienst, Anschrift Prüfer, Qualifikation</td></tr>
+<tr><td>Je Anlage in Betrieb</td><td>Kunde, Anschrift Kunde, Regalverantwortliche/r, Regaltyp, Hersteller / System, Baujahr, zul. Fachlast, zul. Feldlast</td></tr>
+</table>
+<p>Zusätzlich meldet der Datencheck <b>unstimmige Prüftermine</b>: Prüfungen, bei denen die nächste Experteninspektion nicht nach dem Prüfdatum liegt (z. B. Tippfehler „2020“ statt „2027“). Ein Klick öffnet den Abschluss der Prüfung.</p>
+<p>Ein Klick auf einen Eintrag springt direkt zum passenden Formular. Sind alle Angaben vorhanden, verschwindet der Hinweis in der Übersicht.</p>
+
+<!-- ===================================================================== -->
+<h2>Einstellungen</h2>
+<p>Die Einstellungen sind in Kästen gegliedert. Prüferdaten, Grenzwerte, Mängelvorlagen und die Ablage werden mit <span class="ui">Einstellungen speichern</span> übernommen; alle übrigen Kästen wirken sofort.</p>
+
+<h3>Prüfer</h3>
+<figure><img src="bilder/19_einstellungen.jpg" alt=""><figcaption>Einstellungen: Prüfer und Grenzwerte</figcaption></figure>
+<table>
+<tr><th style="width:36%">Feld</th><th>Wirkung</th></tr>
+<tr><td>Prüfer/in (Name)</td><td>Vorbelegung neuer Prüfungen; Protokollkopf „Prüfer“.</td></tr>
+<tr><td>Firma / Prüfdienst (deine)</td><td>Ihre eigene Firma als prüfende Stelle – nicht die des Kunden; steht im Protokollkopf unter „Ersteller / Prüfer“. Ist derselbe Name auch als Kunde einer Anlage eingetragen, weist die App darauf hin (bei interner Prüfung im eigenen Unternehmen ist das richtig). Oben links in der App steht immer „Regalprüfung“.</td></tr>
+<tr><td>Anschrift, Telefon / E-Mail Prüfer</td><td>Protokollkopf.</td></tr>
+<tr><td>Qualifikation</td><td>z. B. „befähigte Person nach TRBS 1203“; Vorbelegung neuer Prüfungen. Firma und Qualifikation stehen im PDF-Kopf rechts unter Ihrem Namen immer vollständig – bei langen Texten in kleinerer Schrift. Anschrift und Kontakt kommen dazu, soweit sie noch ganz Platz haben; sonst werden sie im Kopf weggelassen (nie abgeschnitten).</td></tr>
+<tr><td>Standard-Checkliste</td><td>Vollständig (32 Punkte) oder Kurz (9 Punkte) für neue Prüfungen.</td></tr>
+<tr><td>Normgrundlage im Protokoll</td><td>Vorbelegung des Feldes „Grundlage“.</td></tr>
+<tr><td>Prüfplaketten anzeigen</td><td>Ein/Aus (Voreinstellung Aus): blendet den Druck von Prüfplaketten mit QR-Code in Regalanlage und Prüfrunde ein (Abschnitt Prüfplakette).</td></tr>
+</table>
+
+<h3>Meine Unterschrift</h3>
+<p>Hier hinterlegen Sie Ihre Unterschrift einmalig. Im Abschluss jeder Prüfung genügt dann ein Klick auf <span class="ui">Mit meiner Unterschrift unterschreiben</span> – die Unterschrift sieht in jedem Protokoll gleich aus.</p>
+<h4>Aus einem Foto oder Scan (empfohlen)</h4>
+<ol class="schritte">
+  <li>Mit einem dunklen Stift (Kugelschreiber, Fineliner) auf weißem Papier unterschreiben.</li>
+  <li>Die Unterschrift gerade von oben und gut beleuchtet fotografieren oder einscannen und die Bilddatei auf den Rechner übertragen.</li>
+  <li><span class="ui">Foto oder Scan wählen …</span> klicken und das Bild auswählen – oder das Bild in den Kasten ziehen bzw. mit <kbd>Strg</kbd>+<kbd>V</kbd> einfügen.</li>
+  <li>Die App entfernt Papier, Schatten und Helligkeitsunterschiede, schneidet die Unterschrift zu und färbt sie einheitlich dunkelblau. Prüfen Sie die Vorschau.</li>
+  <li>Bei Bedarf mit dem Regler <b>Empfindlichkeit</b> nachjustieren: nach rechts für feine, blasse Linien, nach links gegen Papierflecken.</li>
+  <li><span class="ui">Als meine Unterschrift speichern</span> klicken.</li>
+</ol>
+<figure class="klein"><img src="bilder/20b_meine_unterschrift.jpg" alt=""><figcaption>Aufbereitete Unterschrift aus einem Foto mit Vorschau und Empfindlichkeitsregler</figcaption></figure>
+<h4>Einmal zeichnen</h4>
+<p>Alternativ <span class="ui">Stattdessen einmal zeichnen</span> wählen, in Ruhe im Feld unterschreiben (mit <span class="ui">Feld leeren</span> beliebig oft neu beginnen) und <span class="ui">Weiter zur Vorschau</span> klicken.</p>
+<h4>Ersetzen und Entfernen</h4>
+<p><span class="ui">Ersetzen</span> hinterlegt eine neue Unterschrift, <span class="ui">Entfernen</span> löscht sie (zur Sicherheit mit zweitem Klick). Bereits unterschriebene Protokolle behalten ihre Unterschrift.</p>
+<div class="hinweis">Die Unterschrift wird ausschließlich auf diesem Rechner gespeichert und ist in der Komplettsicherung enthalten. Wer Zugriff auf Ihr Benutzerkonto hat, kann damit unterschreiben – schützen Sie den Rechner deshalb mit einem Passwort.</div>
+
+<h3>Meine Qualifikationsnachweise</h3>
+<p>Hier hinterlegen Sie einmalig Ihre Zertifikate und Sachkundenachweise als befähigte Person – z. B. „Sachkundenachweis Regalinspektion DIN EN 15635“ oder „Befähigte Person nach TRBS 1203“. Mit <span class="ui">+ Nachweis hinzufügen</span> tragen Sie Bezeichnung, Aussteller, Zertifikats-Nr., Ausstellungsdatum und „Gültig bis“ ein (leer = unbefristet) und wählen die Datei (PDF, Scan oder Foto). <span class="ui">Bearbeiten</span> ändert die Angaben oder ersetzt die Datei, <span class="ui">Öffnen</span> zeigt sie im passenden Programm.</p>
+<ul>
+  <li><b>Im Protokoll:</b> Unter „Prüfung“ steht die Zeile <b>Nachweise</b> – kompakt, damit das Protokoll auch mit vielen Weiterbildungen kurz bleibt. Genannt werden die Nachweise, bei denen <b>Im Protokoll nennen: Ja – Hauptnachweis</b> gewählt ist (Bezeichnung, Aussteller, Nummer), alle weiteren nur als Anzahl, z. B. „… (Prüfstelle) – zzgl. 4 weitere Nachweise (Kopien in der Ablage)“. Ist kein Nachweis markiert, nennt die App automatisch die zwei neuesten. Es zählen nur Nachweise, die <b>am Prüfdatum gültig</b> waren; gleichnamige Nachweise desselben Ausstellers werden zusammengefasst. In der Liste sind Hauptnachweise mit „im Protokoll“ gekennzeichnet.</li>
+  <li><b>In der Ablage:</b> Bei eingeschalteter Protokoll-Ablage legt die App Kopien der gültigen Nachweise im Ordner des Kunden ab: <code>Protokolle/&lt;Kunde&gt;/Qualifikationsnachweise_Pruefer/</code>. So liegen Protokolle und Ihre Befähigungsnachweise beim Kunden zusammen.</li>
+  <li><b>Ablauf:</b> 60 Tage vor Ablauf (und bis 90 Tage danach) erscheint in der Übersicht ein Hinweis mit <span class="ui">Nachweise öffnen</span>. Hinterlegen Sie dann den neuen Nachweis mit gleicher Bezeichnung – der Hinweis verschwindet.</li>
+</ul>
+<div class="tipp">Abgelaufene Nachweise nicht entfernen: Sie belegen die Befähigung für die Prüfungen aus ihrer Gültigkeitszeit. Unbefristete Nachweise (z. B. Ausbildungsabschlüsse) einfach ohne „Gültig bis“ eintragen.</div>
+
+<h3>Grenzwerte</h3>
+<p>Die Grenzwerte für die Ampel-Bewertung (Kapitel 11): Ständer Front, Ständer Seite, Streben (jeweils mm auf 1 m), Lotabweichung H/…, Traversendurchbiegung L/… und bleibende Verformung in % von L/…. Ändern Sie diese nur, wenn der Hersteller abweichende Werte vorgibt. Die Änderung gilt für alle Bewertungen ab dem Speichern.</p>
+
+<h3>Mängelvorlagen</h3>
+<p>Mängelvorlagen sind Ihre Schnellauswahl im Mangel-Dialog. Jede Vorlage besteht aus Bauteil, Schadenstext, Ampel (oder „nach Befund“), Maßnahme und optional einem Prüfpunkt.</p>
+<figure><img src="bilder/20_vorlagen.jpg" alt=""><figcaption>Mängelvorlagen bearbeiten</figcaption></figure>
+<ul>
+  <li><span class="ui">+ Vorlage hinzufügen</span> legt eine neue Zeile an,</li>
+  <li><span class="ui">Löschen</span> entfernt eine Vorlage,</li>
+  <li><span class="ui">Standardvorlagen wiederherstellen</span> stellt die mitgelieferten Vorlagen wieder her (z. B. fehlende Belastungsschilder, fehlende Sicherungsstifte, fehlende Rammschutzecken).</li>
+</ul>
+<p>Im Mangel-Dialog werden die Vorlagen nach Häufigkeit der bisherigen Verwendung sortiert.</p>
+
+<h3>Protokoll-Ablage</h3>
+<p>Automatische Ablage <b>Ein/Aus</b>, <span class="ui">Alle vorhandenen Protokolle jetzt ablegen</span> und <span class="ui">Ablage öffnen</span> – siehe Kapitel 7.</p>
+
+<h3>Zweitsicherung, Erinnerung, Lokale Daten</h3>
+<p>Diese Kästen sind in Kapitel 14 (Datensicherung) und Kapitel 15 (Erinnerungen) beschrieben.</p>
+
+<h3>Prüftermine im Kalender</h3>
+<p><span class="ui">Prüftermine exportieren (.ics)</span> – siehe Kapitel 15.</p>
+
+<h3>Darstellung</h3>
+<p>Automatisch (System), Hell oder Dunkel – siehe Kapitel 3.</p>
+
+<h3>Datensicherung (Dateien)</h3>
+<p><span class="ui">Komplettsicherung (JSON)</span> speichert alle Anlagen, Prüfungen, Mängel und Einstellungen als Datei (ohne die Fotos und PDFs selbst – diese sind als Verweis enthalten). <span class="ui">Prüfübersicht (CSV, Excel)</span> exportiert eine Tabelle aller Prüfungen mit Gebäude, Anlage, Kunde, Standort, Datum, Art, Prüfer, Status, Ergebnis, Anzahl Mängel, davon offen, nächster Prüfung und Quelle. Für eine vollständige Sicherung inklusive Fotos und PDFs nutzen Sie die ZIP-Komplettsicherung (Kapitel 14).</p>
+
+<h3>Handbuch</h3>
+<p><span class="ui">Handbuch öffnen</span> zeigt dieses Handbuch im PDF-Betrachter des Systems.</p>
+
+<!-- ===================================================================== -->
+<h2>Datensicherung</h2>
+<p>Die App sichert Ihre Daten auf drei Ebenen:</p>
+<table>
+<tr><th style="width:26%">Ebene</th><th>Was</th><th style="width:30%">Wo / wie lange</th></tr>
+<tr><td>Tägliche Datenbanksicherung</td><td>automatisch, Kopie von <code>db.json</code></td><td><code>backups/</code> im Datenordner, 60 Tage</td></tr>
+<tr><td>Zweitsicherung</td><td>automatisch, ZIP mit Datenbank, PDFs und Fotos – nur bei Änderungen</td><td>USB-Stick, externe Festplatte oder Netzlaufwerk; letzte 7/14/30/60 (Standard 14)</td></tr>
+<tr><td>Komplettsicherung von Hand</td><td>ZIP mit allem, auf Knopfdruck</td><td>Export-Ordner</td></tr>
+</table>
+
+<h3>Zweitsicherung einrichten</h3>
+<figure class="klein"><img src="bilder/21_zweitsicherung.jpg" alt=""><figcaption>Kasten „Zweitsicherung“</figcaption></figure>
+<ol class="schritte">
+  <li><span class="ui">Einstellungen › Zweitsicherung</span> öffnen.</li>
+  <li>Ziel wählen: ein angezeigtes <b>angeschlossenes Laufwerk</b> antippen, <span class="ui">Ordner wählen …</span> (Ordnerdialog) oder <span class="ui">Pfad von Hand eintragen</span> und <span class="ui">Pfad übernehmen</span>.</li>
+  <li><b>Täglich automatisch sichern</b> einschalten und die Aufbewahrung wählen (7, 14, 30 oder 60 Sicherungen).</li>
+  <li>Mit <span class="ui">Jetzt sichern</span> eine erste Sicherung anlegen.</li>
+</ol>
+<p>Die Sicherungen landen im Unterordner <code>Regalprüfung Sicherung</code> des Ziels als <code>Regalpruefung_Sicherung_&lt;Datum&gt;_&lt;Uhrzeit&gt;.zip</code>. Gesichert wird einmal täglich, nur wenn sich seit der letzten Sicherung etwas geändert hat; ältere Sicherungen über der gewählten Anzahl werden automatisch gelöscht.</p>
+<p><b>Laufwerk nicht angeschlossen?</b> Kein Fehler: die App prüft alle 2 Minuten, ob das Ziel wieder da ist, und sichert kurz nach dem Einstecken. Der Kasten zeigt den Zustand (Bereit, Laufwerk nicht angeschlossen, Sicherung läuft …, Letzte Sicherung, ggf. letzter Fehler).</p>
+<div class="tipp">Bewahren Sie den Sicherungs-Stick getrennt vom Rechner auf – nur so schützt die Sicherung auch bei Diebstahl oder Defekt des Laptops.</div>
+
+<h3>Lokale Daten und Komplettsicherung</h3>
+<figure class="klein"><img src="bilder/22_lokale_daten.jpg" alt=""><figcaption>Kasten „Lokale Daten“</figcaption></figure>
+<p>Der Kasten <b>Lokale Daten</b> zeigt Datenordner und Export-Ordner und bietet:</p>
+<ul>
+  <li><span class="ui">Komplettsicherung (ZIP inkl. PDFs)</span> – erzeugt <code>Regalpruefung_Komplettsicherung_&lt;Datum&gt;.zip</code> im Export-Ordner,</li>
+  <li><span class="ui">Datenordner öffnen</span>, <span class="ui">Export-Ordner öffnen</span>,</li>
+  <li><span class="ui">Sicherung wiederherstellen …</span> (siehe unten),</li>
+  <li>eine Liste der zuletzt gespeicherten Dateien.</li>
+</ul>
+
+<h3>Sicherung wiederherstellen</h3>
+<ol class="schritte">
+  <li><span class="ui">Einstellungen › Lokale Daten › Sicherung wiederherstellen …</span> wählen und die ZIP-Datei (Komplett- oder Zweitsicherung) auswählen.</li>
+  <li>Die App zeigt eine <b>Vorschau</b>: Datum der Sicherung und Anzahl der Anlagen, Prüfungen und Dateien. Leere oder ungültige Sicherungen werden abgelehnt.</li>
+  <li>Nach Bestätigung ersetzt die Sicherung die aktuellen Daten. Der bisherige Stand wird <b>vorher automatisch gesichert</b>.</li>
+</ol>
+<h3>Schutz vor beschädigter Datenbank</h3>
+<p>Die App speichert jede Änderung sofort und so, dass die Datenbank auch bei einem Absturz nicht halb geschrieben zurückbleibt. Beim Start legt sie außerdem die Tagessicherung an. Sollte die Datenbank trotzdem einmal beschädigt sein (z. B. nach einem Stromausfall oder bei voller Festplatte), legt die App sie beim Start als <code>db.json.defekt-…</code> beiseite und stellt sie <b>automatisch aus der neuesten lesbaren Sicherung</b> wieder her. Sie erhalten eine Benachrichtigung und in der Übersicht den Hinweis „Datenbank wiederhergestellt“ – prüfen Sie dann die Eingaben seit dieser Sicherung. Gibt es keine lesbare Sicherung, startet die App nicht und meldet das; spielen Sie dann eine Komplettsicherung oder die Zweitsicherung ein.</p>
+
+<h3>Speicherplatz und Papierkorb</h3>
+<p>Fotos werden beim Hinzufügen sofort gespeichert. Brechen Sie den Mangel-Dialog ab, entfernen ein Foto mit × oder löschen einen Mangel, löscht die App nicht mehr benötigte Fotos sofort wieder. Zusätzlich prüft sie einmal täglich, ob im Datenordner Dateien liegen, auf die nichts mehr verweist (älter als 2 Tage), und verschiebt sie in den Ordner <code>papierkorb/</code> im Datenordner. Dort bleiben sie 60 Tage – so lange wie die täglichen Datenbanksicherungen – und werden danach gelöscht. Wird eine Datei nach einer Wiederherstellung doch wieder gebraucht, holt die App sie automatisch aus dem Papierkorb zurück.</p>
+<p>Unterschriften werden wie Fotos als Dateien gespeichert; Ihre hinterlegte Unterschrift liegt nur einmal vor, auch wenn sie in vielen Prüfungen verwendet wird. Das hält die Datenbank klein und die App auch nach Jahren schnell.</p>
+
+<p><b>Umzug auf einen neuen Rechner:</b> App installieren, Sicherung wiederherstellen – fertig.</p>
+<div class="wichtig">Die Wiederherstellung ersetzt alle aktuellen Daten. Prüfen Sie in der Vorschau, ob Sie die richtige Sicherung gewählt haben.</div>
+
+<!-- ===================================================================== -->
+<h2>Erinnerungen und Kalender</h2>
+
+<h3>Erinnerung an Prüftermine</h3>
+<p>Die App meldet sich einmal am Tag mit einer Systembenachrichtigung, wenn Prüfungen fällig sind – 30 Tage vorher, überfällig oder noch nie geprüft. Die Meldung erscheint bei der Anmeldung am Rechner (auch wenn die App nicht geöffnet ist) und ab 8 Uhr, solange die App läuft. Bei der Anmeldung wird außerdem eine fällige Zweitsicherung nachgeholt.</p>
+<ul>
+  <li><b>Erinnerungen einschalten</b> – Ein/Aus,</li>
+  <li><span class="ui">Jetzt prüfen und benachrichtigen</span> – sofort testen.</li>
+</ul>
+<p>Voraussetzung ist das Programm <code>notify-send</code> (Paket <code>libnotify-bin</code>, unter Linux Mint vorinstalliert).</p>
+
+<h3>Kalenderexport (.ics)</h3>
+<p><span class="ui">Einstellungen › Prüftermine im Kalender › Prüftermine exportieren (.ics)</span> erzeugt die Datei <code>Regalpruefung_Termine_&lt;Datum&gt;.ics</code> mit den nächsten Prüfterminen aller Anlagen in Betrieb. Jeder Termin erinnert 14 Tage vorher. Importieren Sie die Datei in Thunderbird, Outlook, Google Kalender oder auf dem Handy. Nach Änderungen an Terminen exportieren Sie die Datei einfach neu.</p>
+
+<!-- ===================================================================== -->
+<h2>Exporte im Überblick</h2>
+<p>Alle Exporte landen im Export-Ordner <code>~/Dokumente/Regalprüfung/</code>.</p>
+<table>
+<tr><th style="width:28%">Export</th><th style="width:30%">Aufruf</th><th>Datei</th></tr>
+<tr><td>Prüfprotokoll</td><td>Prüfung › PDF-Protokoll</td><td><code>Regalpruefung_&lt;Anlage&gt;_&lt;Datum&gt;.pdf</code></td></tr>
+<tr><td>Protokoll-Ablage</td><td>automatisch beim Abschluss</td><td><code>Protokolle/&lt;Kunde&gt;/&lt;Anlage&gt;/&lt;Jahr&gt;/Pruefprotokoll_….pdf</code></td></tr>
+<tr><td>Nachweis Mängelbeseitigung</td><td>Prüfung › Mängel</td><td><code>Maengelbeseitigung_&lt;Anlage&gt;_&lt;Datum&gt;.pdf</code></td></tr>
+<tr><td>Sammelprotokoll</td><td>Prüfrunde › Sammel-PDF</td><td><code>Sammelprotokoll_&lt;Standort&gt;_&lt;Datum&gt;.pdf</code> (wird ersetzt)</td></tr>
+<tr><td>Qualifikationsnachweise Prüfer</td><td>automatisch mit der Protokoll-Ablage</td><td><code>Protokolle/&lt;Kunde&gt;/Qualifikationsnachweise_Pruefer/&lt;Bezeichnung&gt;_gueltig_bis_&lt;Datum&gt;.pdf/.jpg</code></td></tr>
+<tr><td>Nachweise Betreiber</td><td>automatisch mit der Protokoll-Ablage</td><td><code>…/Nachweis_Betreiber_&lt;Anlage|Pruefrunde&gt;_&lt;Datum&gt;_&lt;Kennung&gt;.pdf/.jpg</code></td></tr>
+<tr><td>Sammelprotokoll-Ablage</td><td>automatisch, wenn die Runde vollständig ist</td><td><code>Protokolle/&lt;Kunde&gt;/Pruefrunden/&lt;Jahr&gt;/Sammelprotokoll_Pruefrunde_….pdf</code></td></tr>
+<tr><td>Prüfplakette</td><td>Anlage › Prüfplakette · Prüfrunde › Prüfplaketten</td><td><code>Pruefplakette_&lt;Anlage|Pruefrunde&gt;_&lt;Datum&gt;_Aufkleber.pdf</code> / <code>_Schild_A6.pdf</code></td></tr>
+<tr><td>Belastungsschild</td><td>Anlage › Belastungsschild</td><td><code>Belastungsschild_&lt;Anlage&gt;_A4.pdf</code> / <code>_A5.pdf</code></td></tr>
+<tr><td>Offene Mängel</td><td>Mängel › Als CSV speichern</td><td><code>Offene_Maengel_&lt;Datum&gt;.csv</code></td></tr>
+<tr><td>Prüfübersicht</td><td>Einstellungen › Datensicherung</td><td><code>Pruefuebersicht_&lt;Datum&gt;.csv</code></td></tr>
+<tr><td>Daten (JSON)</td><td>Einstellungen › Datensicherung</td><td><code>Regalpruefung_Sicherung_&lt;Datum&gt;.json</code></td></tr>
+<tr><td>Komplettsicherung</td><td>Einstellungen › Lokale Daten</td><td><code>Regalpruefung_Komplettsicherung_&lt;Datum&gt;.zip</code></td></tr>
+<tr><td>Prüftermine</td><td>Einstellungen › Kalender</td><td><code>Regalpruefung_Termine_&lt;Datum&gt;.ics</code></td></tr>
+</table>
+<p>CSV-Dateien sind für Excel und LibreOffice Calc vorbereitet (Semikolon als Trennzeichen, Umlaute korrekt). Existiert eine Datei bereits, wird sie bei Protokollen ersetzt.</p>
+
+<!-- ===================================================================== -->
+<h2>Fehlerbehebung und Fragen</h2>
+
+<h4>Die Installation meldet fehlende Abhängigkeiten.</h4>
+<p>Die Paketquellen sind veraltet oder es besteht keine Internetverbindung. Im Terminal <code>sudo apt update</code> ausführen und danach <code>sudo apt install ./regalpruefung_{{VERSION}}_all.deb</code> – fehlende Pakete werden dann heruntergeladen.</p>
+
+<h4>„Per E-Mail senden“ öffnet kein Mailprogramm oder ohne Anhang.</h4>
+<p>Die App nutzt das unter Linux eingestellte Standard-E-Mail-Programm. Thunderbird übernimmt Empfänger, Text und PDF-Anhang zuverlässig. Ist kein Mailprogramm eingerichtet oder wird im Browser gemailt (z. B. Webmail), öffnet sich nur eine neue Mail ohne Anhang bzw. gar nichts – das PDF liegt dann im Export-Ordner bzw. in der Ablage und kann von Hand angehängt werden. Das Standardprogramm stellen Sie unter <span class="ui">Systemeinstellungen › Bevorzugte Anwendungen › E-Mail</span> ein.</p>
+
+<h4>Im PDF fehlen Sonderzeichen.</h4>
+<p>Die PDF-Schrift kennt alle deutschen und westeuropäischen Zeichen. Andere Buchstaben schreibt die App lesbar um (z. B. „Łódź“ → „Lódz“, „Čech“ → „Cech“, „≈“ → „ca.“, „✓“ → „OK“); Emoji werden weggelassen. In der App selbst bleibt der Text unverändert.</p>
+
+<h4>Nach einer Aktualisierung meldet die App „Der lokale Dienst antwortet nicht“.</h4>
+<p>Die App war während der Installation geöffnet. Fenster schließen und die App neu starten.</p>
+
+<h4>Die App öffnet sich im Browser statt im eigenen Fenster.</h4>
+<p>WebKitGTK fehlt. Installieren Sie <code>sudo apt install python3-gi gir1.2-webkit2-4.1</code> und starten Sie neu.</p>
+
+<h4>„Lokaler Dienst nicht erreichbar“ oder „Port 8615 belegt“.</h4>
+<p><span class="ui">Erneut versuchen</span> klicken. Hilft das nicht, App schließen, eine Minute warten und neu starten. Belegt ein anderes Programm den Port, starten Sie mit einem anderen Port: <code>RP_PORT=8700 regalpruefung</code>. Details stehen in <code>~/.local/state/regalpruefung/server.log</code>.</p>
+
+<h4>Programmsymbol im Menü, auf dem Schreibtisch oder in der Taskleiste fehlt bzw. ist veraltet.</h4>
+<p>Die Installation erneuert die Symbol-Zwischenspeicher automatisch. Ist das Symbol trotzdem nicht zu sehen, im Terminal <code>gtk-update-icon-cache -f ~/.local/share/icons/hicolor</code> ausführen und einmal ab- und wieder anmelden. Hilft das nicht, die Installationsdatei erneut doppelklicken und neu installieren.</p>
+
+<h4>„Bitte zuerst ‚Unterschrift übernehmen‘ tippen.“</h4>
+<p>Die Unterschrift wurde gezeichnet, aber noch nicht übernommen. Tippen Sie unter dem Feld auf <span class="ui">Unterschrift übernehmen</span> und dann auf <span class="ui">Prüfung abschließen</span>.</p>
+
+<h4>Ich muss eine abgeschlossene Prüfung korrigieren.</h4>
+<p>Im Reiter Abschluss <span class="ui">Prüfung wieder öffnen</span>, korrigieren, erneut unterschreiben (falls entfernt) und abschließen. Das abgelegte Protokoll wird ersetzt. Einen Mangel als erledigt markieren können Sie auch ohne Wiederöffnen.</p>
+
+<h4>Die Zweitsicherung meldet „Laufwerk nicht angeschlossen“.</h4>
+<p>Das ist normal, solange der Stick nicht steckt. Nach dem Einstecken sichert die App innerhalb weniger Minuten. Ändert sich der Laufwerksname, wählen Sie das Ziel neu.</p>
+
+<h4>Ich bekomme keine Erinnerungen.</h4>
+<p>Prüfen Sie, ob <b>Erinnerungen einschalten</b> aktiv ist, und testen Sie mit <span class="ui">Jetzt prüfen und benachrichtigen</span>. Fehlt <code>notify-send</code>, installieren Sie <code>libnotify-bin</code>. Erinnerungen erscheinen nur, wenn etwas fällig ist.</p>
+
+<h4>Ein Foto lässt sich nicht hinzufügen.</h4>
+<p>Unterstützt werden gängige Bildformate wie JPG, PNG und WebP. Bei abgeschlossenen Prüfungen sind Fotos „vorher“ gesperrt; Fotos „nachher“ sind möglich, sobald der Mangel auf erledigt steht.</p>
+
+<h4>Wie bringe ich meine Daten auf einen neuen Rechner?</h4>
+<p>Auf dem alten Rechner eine Komplettsicherung (ZIP) anlegen, auf dem neuen Rechner die App installieren und die Sicherung wiederherstellen (Kapitel 14).</p>
+
+<h4>Wo finde ich die installierte Version?</h4>
+<p>Unten links in der Fußzeile der App und auf dem Deckblatt dieses Handbuchs.</p>
+
+<!-- ===================================================================== -->
+<h2>Technik und Lizenzen</h2>
+
+<h3>Aufbau</h3>
+<ul>
+  <li><b>Lokaler Dienst</b>: Python-Standardbibliothek, lauscht nur auf <code>127.0.0.1:8615</code> und ist von anderen Rechnern nicht erreichbar. Er speichert die Daten, legt Sicherungen an, öffnet Ordner und versendet Erinnerungen.</li>
+  <li><b>Programmfenster</b>: GTK 3 mit WebKitGTK (Anwendungskennung <code>de.mbaumbach.Regalpruefung</code>). Links zu fremden Seiten öffnen sich im Standardbrowser.</li>
+  <li><b>Oberfläche</b>: eine HTML-Anwendung; PDFs werden direkt in der App mit jsPDF erzeugt.</li>
+  <li><b>Daten</b>: eine JSON-Datenbank, Fotos und PDFs als Dateien; Schreibvorgänge erfolgen atomar (erst in eine temporäre Datei, dann ersetzen). Nach eigenen Änderungen lädt die Oberfläche nur die betroffene Sammlung neu.</li>
+  <li><b>Paket</b>: Debian-Paket <code>regalpruefung</code> (Architektur „all“) mit Abhängigkeiten auf Python 3, GTK 3 und WebKitGTK. Nach einer Aktualisierung erkennt der Starter einen noch laufenden Dienst der alten Version und startet ihn neu.</li>
+</ul>
+
+<h3>Umgebungsvariablen</h3>
+<table>
+<tr><th style="width:30%">Variable</th><th>Wirkung</th></tr>
+<tr><td><code>RP_PORT=8700</code></td><td>Anderen Port für den lokalen Dienst verwenden</td></tr>
+<tr><td><code>RP_BROWSER=1</code></td><td>Browser statt Programmfenster erzwingen</td></tr>
+<tr><td><code>RP_IDLE=900</code></td><td>Sekunden bis zur Selbstbeendigung des Dienstes nach dem Schließen</td></tr>
+</table>
+
+<h3>Datenschutz</h3>
+<p>Alle Daten verbleiben auf Ihrem Rechner bzw. auf dem von Ihnen gewählten Sicherungsziel. Die App baut keine Verbindung ins Internet auf und überträgt keine Daten an Dritte. Für die Sicherheit des Rechners (Benutzerkonto mit Passwort, ggf. Festplattenverschlüsselung) und der Sicherungsmedien sind Sie selbst verantwortlich.</p>
+
+<h3>Enthaltene Bibliotheken</h3>
+<table>
+<tr><th>Komponente</th><th>Lizenz</th></tr>
+<tr><td>jsPDF, jsPDF-AutoTable</td><td>MIT-Lizenz</td></tr>
+<tr><td>QRCode for JavaScript (Kazuhiko Arase) – „QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED</td><td>MIT-Lizenz</td></tr>
+<tr><td>Schriften Barlow Condensed, IBM Plex Sans / Mono</td><td>SIL Open Font License 1.1</td></tr>
+</table>
+<p>Die Lizenztexte liegen im Programmordner unter <code>app/lib</code> und <code>app/fonts</code>.</p>
+
+<h3>Urheberrecht</h3>
+<p class="impressum">© 2026 Maximilian Baumbach · Alle Rechte vorbehalten. Eigentümer und Ersteller der App „Regalprüfung“, ihrer Skripte, Protokollvorlagen und dieses Handbuchs ist <b>Maximilian Baumbach</b>. Ausgenommen sind die oben genannten Bibliotheken und Schriften, die unter ihren eigenen Lizenzen stehen. Die Nennung von Normen und Regelwerken dient der Information; maßgeblich sind die jeweiligen Originaltexte.</p>
+
+<!-- ===================================================================== -->
+<h2 data-anhang="A">Checklisten</h2>
+
+<h3 data-ohne-nr>Vollständige Checkliste (32 Prüfpunkte)</h3>
+{{CHECKLISTE_VOLL}}
+
+<h3 data-ohne-nr>Kurz-Checkliste (9 Prüfpunkte)</h3>
+{{CHECKLISTE_KURZ}}
+
+<h2 data-anhang="B">Auswahllisten</h2>
+<h3 data-ohne-nr>Bauteile</h3>
+<p>{{BAUTEILE}}</p>
+<h3 data-ohne-nr>Regaltypen</h3>
+<p>{{REGALTYPEN}}</p>
+<h3 data-ohne-nr>Prüfarten</h3>
+<p>{{ARTEN}}</p>
+
+<h2 data-anhang="C">Änderungsverlauf</h2>
+<p>Dieses Handbuch wird mit jeder neuen Programmversion fortgeführt, ergänzt oder geändert. Neue Einträge stehen oben.</p>
+<table class="verlauf">
+<tr><th style="width:12%">Version</th><th style="width:15%">Datum</th><th>Änderungen in App und Handbuch</th></tr>
+<tr><td><b>2.1</b></td><td>26.12.2026</td><td><b>Veröffentlichungsfassung.</b> Kurz-Checkliste neutral beschriftet. Handbuch durchgehend mit neutralen Beispieldaten (fiktive Firmen „Musterlager GmbH“ und „Musterprüfdienst“); keine Kunden- oder Firmendaten in Texten, Abbildungen und QR-Codes. Handbuch-Quelltext und Bauskript liegen jetzt beim Programm.</td></tr>
+<tr><td>2.0</td><td>12.11.2026</td><td><b>Finale Version 2.0.</b> Neu: <b>Kundenübersicht</b> (Menü „Kunden“), <b>Prüfplanung 12 Monate</b> (Ansicht, PDF, CSV), <b>Protokoll und Sammelprotokoll per E-Mail</b> (Mailprogramm mit PDF-Anhang, Empfänger aus den Kundendaten, fertiges Anschreiben), <b>Rückfrage bei ungespeicherten Änderungen</b> (Regalanlage, Einstellungen, Fenster schließen). Behoben: Buchstaben wie Ł, Č, ő sowie ≈, ✓ und Emoji erscheinen im PDF lesbar statt als Zeichensalat; Dateinamen der Ablage behalten diese Buchstaben als Grundbuchstaben; Datumsrechnung am Monatsende (z. B. 29.02. + 12 Monate = 28.02.); CSV-Export gegen Formel-Ausführung in Excel geschützt; Mängel-CSV beachtet die Kundenauswahl; Escape schließt Dialoge ohne verwaiste Fotos. Geprüft: leere Neuinstallation, Extremfälle (lange Texte, 30 Mängel, Sonderzeichen, HTML), 300 Anlagen/1.500 Prüfungen (alle Ansichten unter 0,15 s).</td></tr>
+<tr><td>1.47</td><td>12.11.2026</td><td>Handbuch-Layout: Inhaltsverzeichnis mit Abstand zwischen Nummer und Titel („Anhang A&nbsp;&nbsp;Checklisten“), einheitlich ausgerichtete Titel, kompakter auf zwei Seiten. Kapitel laufen fortlaufend weiter statt jeweils auf einer neuen Seite – keine halbleeren Seiten mehr am Kapitelende (51 statt 61 Seiten).</td></tr>
+<tr><td>1.46</td><td>12.11.2026</td><td>Handbuch: Deckblatt „Benutzerhandbuch“ ohne Zusatz „Linux“. Linux wird nur noch bei den Systemvoraussetzungen genannt.</td></tr>
+<tr><td>1.45</td><td>12.11.2026</td><td>Protokollzeile „Nachweise“ kompakt: nur Hauptnachweise (neue Auswahl „Im Protokoll nennen“), weitere als Anzahl; gleichnamige Nachweise zusammengefasst.</td></tr>
+<tr><td>1.44</td><td>12.11.2026</td><td>Neu: <b>Meine Qualifikationsnachweise</b> unter Einstellungen – Zertifikate des Prüfers (PDF, Scan, Foto) mit Aussteller, Nummer und Gültigkeit. Das Protokoll nennt die am Prüfdatum gültigen Nachweise; die Ablage legt Kopien im Kundenordner ab; Ablaufwarnung in der Übersicht.</td></tr>
+<tr><td>1.43</td><td>11.11.2026</td><td>Komplette Überprüfung (Funktionstests, Datensicherheit, Installationspaket, Handbuch). Neu: <b>beschädigte Datenbank wird beim Start automatisch aus der neuesten Sicherung wiederhergestellt</b> (mit Benachrichtigung und Hinweis in der Übersicht); Tagessicherung bereits beim Programmstart.</td></tr>
+<tr><td>1.42</td><td>11.11.2026</td><td>„Nachweis da – bestätigen“ öffnet direkt das Bestätigungsformular (bisher landete man oben in der Prüfrunde, die Bestätigung stand weit unten). Prüfrunde: Hinweis „Betreiber-Unterschrift fehlt“ ganz oben mit Direkt-Schaltflächen.</td></tr>
+<tr><td>1.41</td><td>11.11.2026</td><td>Hinweis „Betreiber-Unterschrift nachreichen“: Prüfrunden als eine Schaltfläche; Prüfungen mit hochgeladenem Nachweis sind mit „Nachweis da – bestätigen“ markiert. Nach dem Hochladen eines Nachweises öffnet sich direkt die Bestätigung „Auf Papier unterschrieben“, solange die Betreiber-Unterschrift fehlt.</td></tr>
+<tr><td>1.40</td><td>11.11.2026</td><td>Neu: <b>Kundenauswahl</b> oben rechts (ab zwei Kunden) – Übersicht, Anlagen, Prüfungen, Mängel und Prüfrunde auf einen Kunden beschränken; neue Anlagen übernehmen die Kundendaten. Geändert: oben links steht immer „Regalprüfung“ statt der eigenen Firma; Einstellungen trennen klar zwischen eigenen Prüferdaten und Kundendaten (Hinweis, wenn die eigene Firma zugleich als Kunde eingetragen ist).</td></tr>
+<tr><td>1.39</td><td>10.11.2026</td><td>Behoben: <b>leere Zwischenseiten im Sammelprotokoll</b> – der Bestätigungshinweis je Anlage steht jetzt in den Prüfungsdaten (Sammel-PDF einer Runde mit 9 Anlagen: 11 statt 19 Seiten). Einzelprotokolle: steht auf der letzten Seite nur noch der Unterschriftsblock, wird das Protokoll automatisch dichter gesetzt und passt auf eine Seite.</td></tr>
+<tr><td>1.38</td><td>10.11.2026</td><td>PDF-Kopf: Firma und Befähigungen des Prüfers werden vollständig angezeigt statt mit „…“ abgeschnitten; Anschrift/Kontakt nur, wenn sie ganz passen. PDF-Fußzeile: „Erstellt mit Regalprüfung v1.38“ – der Zusatz „Linux“ entfällt überall.</td></tr>
+<tr><td>1.37</td><td>10.11.2026</td><td>Neu: <b>Betreiber unterschreibt auf Papier</b> – Bestätigung durch den Prüfer mit Name und Datum, einzeln oder für die ganze Prüfrunde (wird in alle Einzelprotokolle übernommen); <b>Nachweise</b> (Scan, Foto, PDF) je Protokoll, mit Ablage neben Protokoll und Sammelprotokoll. Neu: Einstellung <b>Prüfplaketten anzeigen</b> (Voreinstellung Aus) – die Prüfplakette ist damit optional und nur bei Bedarf sichtbar. Plakette: lange Anlagennamen werden sauber gekürzt. Behoben: ein offener Mangel-Dialog blieb beim Wechsel der Ansicht stehen. Kompletter Funktionstest.</td></tr>
+<tr><td>1.36</td><td>10.11.2026</td><td>Neu: <b>Prüfplakette mit QR-Code</b> (Aufkleber 70 × 42,3 mm oder Schild A6, einzeln oder für die ganze Prüfrunde) und <b>Prüf-Nr.</b> im Protokoll. Behoben: leeres Prüfdatum, nächste Prüfung vor dem Prüfdatum (Warnung + Datencheck), verwaiste Fotos (sofortiges Löschen, täglicher Papierkorb), gleichnamige Anlagen in der Ablage. Optimiert: Unterschriften als Dateien statt in der Datenbank (Datenbank rund ⅔ kleiner, vorhandene Daten werden automatisch umgestellt). Handbuch: Prüfplakette, Datencheck, Speicherplatz, Lizenzen ergänzt.</td></tr>
+<tr><td>1.35</td><td>10.11.2026</td><td>Neu: Prüfrunde <b>gesammelt abschließen</b> mit der hinterlegten Unterschrift; <b>Vorherige/Nächste Anlage</b> in den Prüfungen einer Runde; <b>Kundendaten</b> nach dem Speichern für alle Anlagen des Kunden übernehmen; <b>automatische Ablage des Sammelprotokolls</b>, Nachdruck ersetzt statt „(2)“; „n. z.“-Punkte der Vorprüfung werden vorgeschlagen. Handbuch: Kapitel Regalanlagen, Prüfung, Prüfrunden und Exporte ergänzt.</td></tr>
+<tr><td>1.34</td><td>10.11.2026</td><td>Neu: <b>Nachprüfung zu jeder abgeschlossenen Prüfung</b> (bisher nur bei Gelb/Rot); läuft bereits eine Prüfung der Anlage, wird diese geöffnet. Geändert: <b>kompaktes Prüfprotokoll</b> mit höchstens zwei Seiten im Regelfall (Stammdaten und Prüfpunkte zweispaltig, Fotos zu dritt); das Sammel-PDF wird entsprechend kürzer. Handbuch: Abschnitte Protokoll, Abschluss und Nachprüfung angepasst.</td></tr>
+<tr><td>1.33</td><td>09.11.2026</td><td>Geändert: Im Sammel-PDF haben die Einzelprotokolle keine eigenen Unterschriftsfelder mehr – es gilt die eine Bestätigung auf dem Deckblatt. Einzeln gespeicherte Protokolle bleiben unverändert. Handbuch: Abschnitt Sammel-PDF ergänzt.</td></tr>
+<tr><td>1.32</td><td>09.11.2026</td><td>Geändert: Die Betreiber-Unterschrift der Prüfrunde gilt jetzt <b>je Kunde für das gesamte Sammelprotokoll</b> (vorher je Standort). Die Bestätigung mit Prüfer- und Betreiber-Unterschrift steht kompakt auf dem Deckblatt. Handbuch: Kapitel Prüfrunden angepasst.</td></tr>
+<tr><td>1.31</td><td>09.11.2026</td><td>Neu: Abschnitt „Abgeschlossene Prüfrunden“ unter Prüfungen › Vergangen – Prüfrunden bleiben nach dem Abschluss erreichbar, Sammelprotokoll mit einem Klick nachdrucken. Handbuch: Abschnitt „Sammelprotokoll nachdrucken“.</td></tr>
+<tr><td>1.30</td><td>09.11.2026</td><td>Neu: Betreiber-Unterschrift je Standort einer Prüfrunde (einmal für alle Anlagen, wird in die Einzelprotokolle übernommen, mit „Überspringen – später nachreichen“); Deckblatt des Sammel-PDF mit Bestätigung, Prüfer- und Betreiber-Unterschriften. Gezeichnete Unterschriften werden auf die Unterschrift zugeschnitten und wirken im PDF größer. Handbuch: Kapitel Prüfrunden ergänzt.</td></tr>
+<tr><td>1.29</td><td>09.11.2026</td><td>Neu: <b>Meine Unterschrift</b> – eigene Unterschrift einmal aus Foto/Scan (automatische Freistellung) oder Zeichnung hinterlegen und im Abschluss mit einem Klick unterschreiben. Unterschriften im Protokoll werden unverzerrt eingepasst. Handbuch: Abschnitt „Meine Unterschrift“ in den Einstellungen, Abschluss ergänzt.</td></tr>
+<tr><td>1.28</td><td>09.11.2026</td><td>Behoben: „Feld leeren“ leerte das Unterschriftsfeld im Programmfenster nicht. Neu: Betreiber-Unterschrift „Überspringen – später nachreichen“ mit Hinweis in der Übersicht, Vermerk im Protokoll und automatischer Aktualisierung des abgelegten Protokolls beim Nachreichen. Handbuch: Abschnitte Abschluss und Übersicht ergänzt.</td></tr>
+<tr><td>1.27</td><td>25.10.2026</td><td>Behoben: Nach dem Umstieg von einer früheren Installation fehlten Menü- und Schreibtisch-Symbol (veralteter Symbol-Index im Benutzerordner). Das Paket erneuert den Index jetzt automatisch; das Programmsymbol hat einen eindeutigen Namen. Handbuch: Fehlerbehebung ergänzt.</td></tr>
+<tr><td>1.26</td><td>25.10.2026</td><td>Installationsdatei (.deb) mit automatischer Installation der Abhängigkeiten, Programm unter <code>/opt/regalpruefung</code>, Eintrag in der Anwendungsverwaltung, sauberes Entfernen und automatische Übernahme früherer Installationen. Neustart des Dienstes nach Updates. Schnelleres Speichern und weniger Neuzeichnen. Handbuch: Kapitel Installation, Aktualisieren, Deinstallieren, Fehlerbehebung und Technik überarbeitet.</td></tr>
+<tr><td>1.25</td><td>24.10.2026</td><td>Erste Ausgabe dieses Handbuchs. Neu in der App: Schaltfläche <b>Handbuch öffnen</b> in Norm-Hilfe und Einstellungen sowie im Kontextmenü des Programmsymbols; Handbuch als PDF im Programmpaket.</td></tr>
+<tr><td>1.24</td><td>23.10.2026</td><td>Unterschrift des Betreibers (Kenntnisnahme); automatische Protokoll-Ablage nach Kunde/Anlage/Jahr; Datencheck; Fotos per Ziehen und Ablegen bzw. Strg+V; Checkliste per Tastatur; eigene Mängelvorlagen.</td></tr>
+<tr><td>1.23</td><td>22.10.2026</td><td>Fehlerbehebungen: Datum in Ortszeit, stabilerer lokaler Dienst, Vorschau und Schutz beim Wiederherstellen, kompaktere Protokolle, „offen“ im Sammelprotokoll.</td></tr>
+<tr><td>1.22</td><td>21.10.2026</td><td>Rückbau von Google-Drive-Sicherung, WLAN-Zugang für Handy/Tablet, Prüfbogen-PDF und Datei-Abgleich; Zweitsicherung auf lokale Laufwerke (USB, Netzlaufwerk).</td></tr>
+<tr><td>1.15–1.21</td><td>Oktober 2026</td><td>Eigenes Programmfenster ohne Browser, Programmsymbole, Dunkelmodus, Erinnerungen, Kalenderexport, Messungen, Belastungsschild, Prüfrunden.</td></tr>
+</table>
+
+</body>
+</html>

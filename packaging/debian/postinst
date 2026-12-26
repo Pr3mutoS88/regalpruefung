@@ -1,0 +1,56 @@
+#!/bin/sh
+set -e
+# Regalprüfung – nach der Installation · © 2026 Maximilian Baumbach
+
+if [ "$1" = "configure" ]; then
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+  # Umstieg von der früheren Benutzerinstallation: alte Menüeinträge, Symbole und Verknüpfungen
+  # entfernen bzw. auf das Paket umstellen. Daten (~/.local/share/regalpruefung) bleiben unberührt.
+  bash -s <<'MIGRATION' || true
+
+schreibtisch() {  # $1 = Home-Verzeichnis
+  local h="$1" d=""
+  if [ -f "$h/.config/user-dirs.dirs" ]; then
+    d="$(sed -n 's/^XDG_DESKTOP_DIR="\(.*\)"/\1/p' "$h/.config/user-dirs.dirs" | head -1)"
+    d="${d/\$HOME/$h}"
+  fi
+  [ -n "$d" ] && [ -d "$d" ] && { echo "$d"; return; }
+  for n in Schreibtisch Desktop; do [ -d "$h/$n" ] && { echo "$h/$n"; return; }; done
+}
+
+for h in /home/* /root; do
+  [ -d "$h" ] || continue
+  S="$h/.local/share"
+  for f in "$S/applications/de.mbaumbach.Regalpruefung.desktop" "$S/applications/regalpruefung.desktop"; do
+    [ -f "$f" ] && grep -q "regalpruefung-app" "$f" && rm -f "$f"
+  done
+  # Symbole der früheren Benutzerinstallation entfernen
+  rm -f "$S/icons/hicolor/scalable/apps/regalpruefung.svg"
+  for g in 16 22 24 32 48 64 128 256 512; do rm -f "$S/icons/hicolor/${g}x${g}/apps/regalpruefung.png"; done
+  [ -L "$h/.local/bin/regalpruefung" ] && [ ! -e "$h/.local/bin/regalpruefung" ] && rm -f "$h/.local/bin/regalpruefung"
+  [ -d "$S/applications" ] && update-desktop-database -q "$S/applications" >/dev/null 2>&1 || true
+  # Symbol-Verzeichnis des Benutzers neu einlesen – ein veralteter Index würde sonst auf die
+  # entfernten Symbole verweisen und Menü/Schreibtisch zeigten kein Symbol.
+  C="$S/icons/hicolor/icon-theme.cache"
+  if [ -f "$C" ]; then
+    if command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f "$S/icons/hicolor" >/dev/null 2>&1; then
+      chown --reference="$S/icons/hicolor" "$C" 2>/dev/null || true
+    else
+      rm -f "$C"
+    fi
+  fi
+  D="$(schreibtisch "$h")"
+  V="$D/Regalprüfung.desktop"
+  # Verknüpfungen auf dem Schreibtisch (alte oder über das Menü angelegte) auf den aktuellen Stand bringen;
+  # Inhalt ersetzen, Datei (Besitzer, Vertrauensstatus) behalten
+  if [ -n "$D" ]; then
+    for V in "$D/Regalprüfung.desktop" "$D/de.mbaumbach.Regalpruefung.desktop"; do
+      [ -f "$V" ] && grep -q "regalpruefung" "$V" && cat /usr/share/applications/de.mbaumbach.Regalpruefung.desktop > "$V"
+    done
+  fi
+done
+MIGRATION
+  echo "Regalprüfung $(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' /opt/regalpruefung/server.py) ist installiert – Start über das Anwendungsmenü › Büro › Regalprüfung."
+fi
+exit 0

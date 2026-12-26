@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Regalprüfung
+GenericName=Regalinspektion nach DIN EN 15635
+Comment=Regalprüfungen durchführen und protokollieren – © 2026 Maximilian Baumbach
+Exec=/usr/bin/regalpruefung
+TryExec=/usr/bin/regalpruefung
+Icon=de.mbaumbach.Regalpruefung
+Terminal=false
+Categories=Office;Utility;
+StartupNotify=true
+Keywords=Regal;Prüfung;DIN EN 15635;Inspektion;Lager;Regalinspektion;
+StartupWMClass=Regalpruefung
+Actions=Handbuch;
+
+[Desktop Action Handbuch]
+Name=Handbuch öffnen
+Exec=xdg-open /opt/regalpruefung/app/handbuch.pdf

@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Regalprüfung – Starter für Linux
+# © 2026 Maximilian Baumbach · Alle Rechte vorbehalten
+set -u
+APP_HOME="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PORT="${RP_PORT:-8615}"
+URL="http://127.0.0.1:${PORT}/"
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/regalpruefung"
+mkdir -p "$LOG_DIR"
+
+notify() { command -v notify-send >/dev/null 2>&1 && notify-send -i regalpruefung "Regalprüfung" "$1" || echo "$1" >&2; }
+
+if ! command -v python3 >/dev/null 2>&1; then
+  notify "Python 3 fehlt. Bitte installieren (z. B. sudo apt install python3) und erneut starten."; exit 1
+fi
+
+# Erinnerung bei der Anmeldung (Autostart): fällige Prüfungen melden, ggf. Zweitsicherung
+if [ "${1:-}" = "--erinnern" ]; then
+  exec python3 "$APP_HOME/server.py" --erinnern >>"$LOG_DIR/server.log" 2>&1
+fi
+
+APP_VER="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' "$APP_HOME/server.py" | head -1)"
+
+# Prüft den lokalen Dienst: 0 = läuft in dieser Version, 2 = läuft in anderer Version, 1 = läuft nicht
+running() { python3 - "$URL" "$APP_VER" <<'PY' 2>/dev/null
+import sys, json, urllib.request
+O = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+try:
+    with O.open(sys.argv[1] + "api/ping", timeout=1.5) as r:
+        j = json.load(r)
+    if j.get("app") != "regalpruefung-mb":
+        sys.exit(1)
+    sys.exit(0 if j.get("appVersion") == sys.argv[2] else 2)
+except Exception:
+    sys.exit(1)
+PY
+}
+beenden() { python3 - "$URL" <<'PY' 2>/dev/null || true
+import sys, urllib.request
+O = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+try:
+    O.open(urllib.request.Request(sys.argv[1] + "api/quit", data=b"", method="POST",
+           headers={"Origin": sys.argv[1].rstrip("/")}), timeout=2)
+except Exception:
+    pass
+PY
+}
+
+# Umstieg von der früheren Benutzerinstallation (~/.local/share/regalpruefung-app) auf das Systempaket
+if [ "$APP_HOME" = "/opt/regalpruefung" ]; then
+  ALT="${XDG_DATA_HOME:-$HOME/.local/share}/regalpruefung-app"
+  if [ -d "$ALT" ] && [ -f "$ALT/server.py" ]; then
+    running; [ $? -eq 2 ] && { beenden; sleep 1; }
+    rm -rf "$ALT"
+    S="${XDG_DATA_HOME:-$HOME/.local/share}"
+    rm -f "$S/applications/de.mbaumbach.Regalpruefung.desktop" "$S/applications/regalpruefung.desktop" \
+          "$S/icons/hicolor/scalable/apps/regalpruefung.svg"
+    for g in 16 22 24 32 48 64 128 256 512; do rm -f "$S/icons/hicolor/${g}x${g}/apps/regalpruefung.png"; done
+    [ -L "$HOME/.local/bin/regalpruefung" ] && rm -f "$HOME/.local/bin/regalpruefung"
+    update-desktop-database "$S/applications" >/dev/null 2>&1 || true
+  fi
+  # veralteten Symbol-Index im Benutzerordner erneuern (verweist sonst auf entfernte Symbole)
+  C="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/icon-theme.cache"
+  if [ -f "$C" ] && [ ! -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps/regalpruefung.png" ] \
+     && grep -aq 'regalpruefung' "$C" 2>/dev/null; then
+    gtk-update-icon-cache -q -t -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor" >/dev/null 2>&1 || rm -f "$C"
+  fi
+  # Schreibtisch-Verknüpfung auf das Systempaket umstellen (nur wenn vorhanden und veraltet)
+  DESK="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+  V="$DESK/Regalprüfung.desktop"
+  if [ -f "$V" ] && ! grep -q '^Exec=/usr/bin/regalpruefung' "$V"; then
+    cp /usr/share/applications/de.mbaumbach.Regalpruefung.desktop "$V" 2>/dev/null && chmod +x "$V" && \
+      { gio set "$V" metadata::trusted true >/dev/null 2>&1 || true; }
+  fi
+fi
+
+running; rc=$?
+if [ $rc -eq 2 ]; then          # nach einem Update: Dienst der alten Version beenden
+  beenden
+  for _ in $(seq 1 30); do running; [ $? -eq 1 ] && break; sleep 0.1; done
+  rc=1
+fi
+if [ $rc -ne 0 ]; then
+  nohup python3 "$APP_HOME/server.py" >>"$LOG_DIR/server.log" 2>&1 &
+  for _ in $(seq 1 50); do running && break; sleep 0.1; done
+  running; if [ $? -ne 0 ]; then
+    notify "Der lokale Dienst konnte nicht gestartet werden (Port ${PORT} belegt?). Details: $LOG_DIR/server.log"; exit 1
+  fi
+fi
+
+[ "${1:-}" = "--server-only" ] && exit 0
+
+# 1. Natives Programmfenster (GTK + WebKitGTK)
+if [ -z "${RP_BROWSER:-}" ]; then
+  python3 "$APP_HOME/fenster.py" 2>>"$LOG_DIR/fenster.log"
+  rc=$?
+  [ "$rc" -ne 3 ] && exit "$rc"
+  notify "WebKitGTK fehlt (sudo apt install python3-gi gir1.2-webkit2-4.1) – die App öffnet sich ersatzweise im Browser."
+fi
+
+# 2. Ersatz: Browser-Fenster (Chromium-basiert), sonst Standardbrowser
+PROFILE="$LOG_DIR/fenster"
+for b in chromium chromium-browser google-chrome google-chrome-stable brave-browser microsoft-edge vivaldi; do
+  if command -v "$b" >/dev/null 2>&1; then
+    exec "$b" --app="$URL" --class=Regalpruefung --name=Regalpruefung --user-data-dir="$PROFILE" --no-first-run --no-default-browser-check --window-size=1280,900 >/dev/null 2>&1
+  fi
+done
+for f in /var/lib/flatpak/exports/bin/org.chromium.Chromium "$HOME/.local/share/flatpak/exports/bin/org.chromium.Chromium" /var/lib/flatpak/exports/bin/com.google.Chrome; do
+  if [ -x "$f" ]; then exec "$f" --app="$URL" --class=Regalpruefung --no-first-run >/dev/null 2>&1; fi
+done
+if command -v firefox >/dev/null 2>&1; then exec firefox --new-window "$URL" >/dev/null 2>&1; fi
+exec xdg-open "$URL"

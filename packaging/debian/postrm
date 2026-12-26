@@ -1,0 +1,34 @@
+#!/bin/sh
+set -e
+# Regalprüfung – nach dem Entfernen · © 2026 Maximilian Baumbach
+
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  # Verknüpfungen und Autostart-Einträge, die auf das entfernte Programm zeigen, aufräumen.
+  # Die Daten der Benutzer (~/.local/share/regalpruefung, ~/Dokumente/Regalprüfung) bleiben erhalten.
+  bash -s <<'AUFRAEUMEN' || true
+
+schreibtisch() {  # $1 = Home-Verzeichnis
+  local h="$1" d=""
+  if [ -f "$h/.config/user-dirs.dirs" ]; then
+    d="$(sed -n 's/^XDG_DESKTOP_DIR="\(.*\)"/\1/p' "$h/.config/user-dirs.dirs" | head -1)"
+    d="${d/\$HOME/$h}"
+  fi
+  [ -n "$d" ] && [ -d "$d" ] && { echo "$d"; return; }
+  for n in Schreibtisch Desktop; do [ -d "$h/$n" ] && { echo "$h/$n"; return; }; done
+}
+
+for h in /home/* /root; do
+  [ -d "$h" ] || continue
+  rm -f "$h/.config/autostart/regalpruefung-erinnerung.desktop" "$h/.config/autostart/regalpruefung-dienst.desktop"
+  D="$(schreibtisch "$h")"
+  V="$D/Regalprüfung.desktop"
+  for V in "$D/Regalprüfung.desktop" "$D/de.mbaumbach.Regalpruefung.desktop"; do
+    [ -n "$D" ] && [ -f "$V" ] && grep -q "^Exec=/usr/bin/regalpruefung" "$V" && rm -f "$V"
+  done
+done
+AUFRAEUMEN
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+  echo "Regalprüfung wurde entfernt. Deine Daten liegen weiterhin in ~/.local/share/regalpruefung."
+fi
+exit 0

@@ -1,0 +1,42 @@
+# Installationspaket bauen und als GitHub-Release veröffentlichen · © 2026 Maximilian Baumbach
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version prüfen
+        run: |
+          VERSION="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' src/server.py)"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} passt nicht zur App-Version ${VERSION}" >&2; exit 1
+          fi
+      - name: Paket bauen
+        run: ./build-deb.sh
+      - name: Paket testen
+        run: |
+          dpkg-deb -I "dist/regalpruefung_${VERSION}_all.deb"
+          dpkg-deb -c "dist/regalpruefung_${VERSION}_all.deb" | grep -q opt/regalpruefung/server.py
+          cp src/app/handbuch.pdf "dist/Regalpruefung_Handbuch_v${VERSION}.pdf"
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Regalprüfung ${VERSION} · © 2026 Maximilian Baumbach · Alle Rechte vorbehalten.
+
+          Installieren: \`sudo apt install ./regalpruefung_${VERSION}_all.deb\` – Änderungen siehe CHANGELOG.md bzw. Handbuch, Anhang C."
+          if gh release view "v${VERSION}" >/dev/null 2>&1; then
+            gh release upload "v${VERSION}" dist/*.deb dist/*.pdf --clobber
+          else
+            gh release create "v${VERSION}" dist/*.deb dist/*.pdf --title "Regalprüfung ${VERSION}" --notes "$NOTES"
+          fi

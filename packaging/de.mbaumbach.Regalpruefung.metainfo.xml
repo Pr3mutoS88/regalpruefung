@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- © 2026 Maximilian Baumbach · Alle Rechte vorbehalten -->
+<component type="desktop-application">
+  <id>de.mbaumbach.Regalpruefung</id>
+  <name>Regalprüfung</name>
+  <summary>Regalinspektionen nach DIN EN 15635 durchführen und protokollieren</summary>
+  <developer id="de.mbaumbach"><name>Maximilian Baumbach</name></developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <description>
+    <p>Professionelles Werkzeug für die Experteninspektion ortsfester Regalanlagen: Anlagenverwaltung,
+    Checkliste, Messungen, Mängel mit Ampelbewertung und Fotos, Unterschriften, PDF-Protokolle,
+    Mängelverfolgung, Prüfrunden, Erinnerungen und Datensicherung – vollständig lokal.</p>
+    <p>Eigentümer und Ersteller: Maximilian Baumbach.</p>
+  </description>
+  <launchable type="desktop-id">de.mbaumbach.Regalpruefung.desktop</launchable>
+  <categories><category>Office</category></categories>
+  <releases><release version="2.0" date="2026-11-12"/></releases>
+  <content_rating type="oars-1.1"/>
+</component>

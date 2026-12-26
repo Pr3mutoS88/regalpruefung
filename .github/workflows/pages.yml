@@ -1,0 +1,43 @@
+# Produktseite auf GitHub Pages veröffentlichen · © 2026 Maximilian Baumbach
+name: Produktseite
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "src/app/handbuch.pdf", "src/server.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seite zusammenstellen
+        run: |
+          VERSION="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' src/server.py)"
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          BASE_URL="https://${OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          mkdir -p _site
+          cp -r docs/. _site/
+          cp src/app/handbuch.pdf _site/handbuch.pdf
+          sed -i -e "s|@VERSION@|${VERSION}|g" -e "s|@REPO_URL@|${REPO_URL}|g" -e "s|@BASE_URL@|${BASE_URL}|g" _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

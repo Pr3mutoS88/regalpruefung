@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalprüfung – Regalinspektionen nach DIN EN 15635</title>
+<meta name="description" content="Regalprüfungen nach DIN EN 15635 professionell durchführen und protokollieren: Checkliste, Messungen, Mängel mit Ampelbewertung und Fotos, Unterschriften und PDF-Protokoll. Läuft vollständig lokal.">
+<meta name="author" content="Maximilian Baumbach">
+<meta property="og:title" content="Regalprüfung">
+<meta property="og:description" content="Regalinspektionen nach DIN EN 15635 – von der Checkliste bis zum unterschriebenen PDF-Protokoll. Vollständig lokal, ohne Cloud.">
+<meta property="og:image" content="@BASE_URL@/img/uebersicht.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  :root {
+    --bg: #0f1419; --bg2: #141b22; --card: #1a232d; --line: #2a3644;
+    --fg: #eef2f6; --muted: #bcc6d0; --dim: #8593a1;
+    --accent: #ff8a3d; --accent-deep: #e8590c; --steel: #24496b; --steel-hi: #86afd3;
+    --g: #37b24d; --y: #f0b400; --r: #e03131;
+    --head: "Barlow Condensed", system-ui, sans-serif;
+    --mono: ui-monospace, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, "Ubuntu", "Cantarell", "Noto Sans", sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; }
+
+  header.hero {
+    background:
+      radial-gradient(circle at 85% 12%, rgba(36,73,107,.75) 0%, rgba(15,20,25,0) 48%),
+      radial-gradient(circle at 8% 90%, rgba(232,89,12,.16) 0%, rgba(15,20,25,0) 40%),
+      var(--bg);
+    padding: 64px 0 40px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 40px; color: var(--muted); font-size: 15px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand b { color: var(--fg); font-family: var(--head); font-size: 22px; letter-spacing: .01em; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; margin: 0 0 12px; }
+  h1 { font-size: clamp(48px, 8vw, 84px); line-height: 1; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 700px; margin: 0 0 30px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 52px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .btn.primary { background: var(--accent-deep); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--fg); background: rgba(255,255,255,.02); }
+  .btn:hover { filter: brightness(1.12); }
+  .btn small { font-weight: 400; opacity: .8; }
+
+  .shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  .paper { background: #fff; padding: 10px; }
+
+  section { padding: 76px 0; }
+  section.alt { background: var(--bg2); }
+  h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.08; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 700px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 23px; line-height: 1.15; }
+  .card p { margin: 0; color: var(--muted); }
+  .card { border-top: 3px solid var(--steel); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+  .split + .split { margin-top: 84px; }
+  .split.rev > :first-child { order: 2; }
+  .split ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .split li { margin-bottom: 7px; }
+  .stage { background: radial-gradient(circle at 50% 40%, rgba(36,73,107,.85) 0%, #161e27 72%); border: 1px solid var(--line); border-radius: 20px; padding: 36px; }
+  .stage.narrow .shot { max-width: 440px; margin: 0 auto; }
+
+  .ampel { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .ampel li { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 15px; color: var(--muted); margin: 0; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gallery figure { margin: 0; }
+  .gallery .shot { aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+  .gallery .shot.paper { object-fit: contain; }
+  .gallery figcaption { color: var(--dim); font-size: 15px; margin-top: 10px; }
+
+  .steps { counter-reset: step; display: grid; gap: 18px; max-width: 860px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .step h3 { margin: 0 0 10px; font-size: 23px; display: flex; align-items: center; }
+  .step h3::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; margin-right: 12px; border-radius: 50%; background: var(--accent-deep); color: #fff; font-size: 17px; font-family: system-ui, sans-serif; }
+  .step p { margin: 0 0 12px; color: var(--muted); }
+  .step p:last-child { margin-bottom: 0; }
+  .code { position: relative; }
+  pre { margin: 0; background: #0a0e12; border: 1px solid var(--line); border-radius: 10px; padding: 16px 104px 16px 18px; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .grid > *, .split > *, .steps > *, .step > *, .gallery > * { min-width: 0; }
+  code { font-family: var(--mono); font-size: 14.5px; color: var(--fg); overflow-wrap: anywhere; }
+  .copy { position: absolute; top: 8px; right: 8px; background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .copy:hover { color: var(--fg); }
+  .note { color: var(--dim); font-size: 15px; margin-top: 12px; }
+  .req { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; margin: 30px 0 0; max-width: 860px; color: var(--muted); font-size: 15px; }
+  .req b { display: block; color: var(--fg); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+
+  footer { padding: 40px 0 56px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); }
+  footer p { margin: 4px 0; }
+  footer .owner { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .split, .split.rev { grid-template-columns: 1fr; gap: 26px; }
+    .split.rev > :first-child { order: 0; }
+    .stage { padding: 18px; }
+    .gallery { grid-template-columns: 1fr; }
+    header.hero { padding-top: 40px; }
+    .brand { margin-bottom: 28px; }
+  }
+  @media (max-width: 760px) { pre { padding: 48px 16px 16px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="img/icon.svg" width="40" height="40" alt=""><span><b>Regalprüfung</b> · von Maximilian Baumbach</span></div>
+    <p class="eyebrow">Version @VERSION@ · Regalinspektion nach DIN EN 15635</p>
+    <h1>Regalprüfung</h1>
+    <p class="lead">Regalprüfungen professionell durchführen und protokollieren – von der Checkliste über Messungen und Mängelfotos bis zum unterschriebenen PDF-Protokoll. Läuft vollständig auf dem eigenen Rechner, ohne Cloud und ohne Konto.</p>
+    <div class="buttons">
+      <a class="btn primary" href="@REPO_URL@/releases/download/v@VERSION@/regalpruefung_@VERSION@_all.deb">Herunterladen <small>.deb · v@VERSION@</small></a>
+      <a class="btn ghost" href="handbuch.pdf">Handbuch (PDF)</a>
+      <a class="btn ghost" href="@REPO_URL@">Quellcode auf GitHub</a>
+    </div>
+    <img class="shot" src="img/uebersicht.jpg" width="1180" height="780" alt="Übersicht der App mit Kennzahlen, Hinweisen zu fälligen Prüfungen und den Regalanlagen eines Kunden (Beispieldaten Musterlager GmbH)">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Alles für die Experteninspektion</h2>
+    <p class="sub">Die App begleitet die jährliche Regalinspektion vollständig – vor Ort am Regal und danach am Schreibtisch.</p>
+    <div class="grid">
+      <div class="card"><h3>Checkliste</h3><p>32 Prüfpunkte der Experteninspektion oder 9 für die Sichtprüfung – mit Tastatur in Sekunden ausgefüllt.</p></div>
+      <div class="card"><h3>Ampelbewertung</h3><p>Grün, Gelb, Rot nach DIN EN 15635 – mit Vorschlag direkt aus dem Messwert und passender Frist.</p></div>
+      <div class="card"><h3>Mängel mit Fotos</h3><p>Ort, Bauteil, Maßnahme und beliebig viele Fotos – per Dateiauswahl, Ziehen oder Strg+V.</p></div>
+      <div class="card"><h3>Messprotokoll</h3><p>Lot, Traversen, Ständer und Streben – mit Grenzwert, Ampel und Vorwert der letzten Prüfung.</p></div>
+      <div class="card"><h3>Unterschriften</h3><p>Eigene Unterschrift einmal hinterlegen; der Betreiber unterschreibt am Gerät oder auf Papier.</p></div>
+      <div class="card"><h3>PDF-Protokoll</h3><p>Kompakt auf meist zwei Seiten, ohne leere Seiten – automatisch abgelegt nach Kunde, Anlage und Jahr.</p></div>
+      <div class="card"><h3>Prüfrunden</h3><p>Viele Anlagen an einem Tag, gesammelt abschließen, ein Sammelprotokoll mit einer Betreiber-Unterschrift.</p></div>
+      <div class="card"><h3>Termine im Blick</h3><p>Prüfplanung für zwölf Monate, Erinnerungen am Desktop und Kalenderexport (.ics).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Prüfen statt tippen</h2>
+        <p class="sub">Die Prüfung ist in fünf Schritte gegliedert: Kopfdaten, Checkliste, Messungen, Mängel und Abschluss. Gespeichert wird jede Eingabe sofort.</p>
+        <ul>
+          <li>Offene Mängel und Messpunkte der Vorprüfung werden automatisch übernommen</li>
+          <li>Tasten <code>1</code> <code>2</code> <code>3</code> für i.&nbsp;O., Mangel und n.&nbsp;z. – „Alle offenen auf i.&nbsp;O.“ mit einem Klick</li>
+          <li>Ein gelber Hinweis nennt jederzeit, was bis zum Abschluss noch fehlt</li>
+        </ul>
+      </div>
+      <div><img class="shot" src="img/checkliste.jpg" width="1180" height="780" loading="lazy" alt="Checkliste einer Experteninspektion mit Fortschrittsbalken und Bewertung je Prüfpunkt"></div>
+    </div>
+
+    <div class="split rev">
+      <div>
+        <h2>Mängel bewerten wie die Norm</h2>
+        <p class="sub">Messwert eintragen – die App rechnet den Grenzwert aus und schlägt die Ampel vor. Häufige Mängel stehen als Vorlage bereit, sortiert nach Häufigkeit.</p>
+        <ul>
+          <li>Grenzwerte nach DIN EN 15635 Anhang A, für Sonderprofile anpassbar</li>
+          <li>Frist wird vorgeschlagen: Rot sofort, Gelb innerhalb von vier Wochen</li>
+          <li>Mängelverfolgung bis zur Beseitigung, mit Fotos vorher und nachher</li>
+        </ul>
+        <ul class="ampel">
+          <li><span class="dot" style="background:var(--g)"></span>Grün – überwachen</li>
+          <li><span class="dot" style="background:var(--y)"></span>Gelb – instandsetzen</li>
+          <li><span class="dot" style="background:var(--r)"></span>Rot – sofort sperren</li>
+        </ul>
+      </div>
+      <div class="stage narrow"><img class="shot" src="img/mangel.jpg" width="720" height="719" loading="lazy" alt="Mangel-Dialog mit Vorlagen, Ortsangabe, Bauteil und Messung mit Ampel-Vorschlag"></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h2>Das Prüfprotokoll</h2>
+        <p class="sub">Ein sauberes PDF für den Betreiber – mit Kopf, Stammdaten, Gesamtergebnis, Mängelliste, Messprotokoll, Prüfpunkten, Fotos und Unterschriften.</p>
+        <ul>
+          <li>Prüf-Nr., Befähigung und Qualifikationsnachweise des Prüfers im Protokoll</li>
+          <li>Unterschrift des Betreibers am Gerät – oder Bestätigung „auf Papier unterschrieben“ mit Nachweis</li>
+          <li>Per E-Mail mit fertigem Anschreiben und PDF-Anhang versenden</li>
+        </ul>
+      </div>
+      <div class="stage narrow"><img class="shot paper" src="img/protokoll.jpg" width="497" height="492" loading="lazy" alt="Ausschnitt der ersten Seite eines Prüfprotokolls mit Kopf, Stammdaten, Gesamtergebnis Gelb und Mängelliste (Beispieldaten)"></div>
+    </div>
+
+    <div class="split rev">
+      <div>
+        <h2>Prüfrunden für viele Anlagen</h2>
+        <p class="sub">Alle fälligen Anlagen eines Kunden auf einmal anlegen und der Reihe nach abarbeiten.</p>
+        <ul>
+          <li>„Vorherige / Nächste Anlage“ – der gewählte Reiter bleibt erhalten</li>
+          <li>Alle fertigen Prüfungen mit der hinterlegten Unterschrift gesammelt abschließen</li>
+          <li>Sammelprotokoll mit Deckblatt und einer Betreiber-Unterschrift für alle Anlagen</li>
+        </ul>
+      </div>
+      <div><img class="shot" src="img/pruefrunde.jpg" width="1180" height="780" loading="lazy" alt="Ansicht einer Prüfrunde mit zwei Anlagen, Sammel-PDF und Betreiber-Unterschrift"></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h2>Kein Termin geht verloren</h2>
+        <p class="sub">Die Prüfplanung zeigt Monat für Monat, welche Experteninspektionen anstehen – überfällige und noch nie geprüfte Anlagen zuerst.</p>
+        <ul>
+          <li>Als PDF zum Abstimmen mit dem Kunden oder als CSV für Excel</li>
+          <li>Erinnerung als Systembenachrichtigung, auch wenn die App geschlossen ist</li>
+          <li>Kundenübersicht mit nächstem Termin und offenen Mängeln je Kunde</li>
+        </ul>
+      </div>
+      <div><img class="shot" src="img/pruefplanung.jpg" width="1180" height="780" loading="lazy" alt="Prüfplanung für die nächsten zwölf Monate mit überfälligen und geplanten Anlagen"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Und noch mehr</h2>
+    <p class="sub">Belastungsschilder zum Laminieren, optionale Prüfplaketten mit QR-Code, mehrere Kunden und ein Dunkelmodus für die Halle.</p>
+    <div class="gallery">
+      <figure><img class="shot paper" src="img/belastungsschild.jpg" width="644" height="455" loading="lazy" alt="Belastungsschild A4 quer mit Fachlast, Feldlast und Ladeeinheit"><figcaption>Belastungsschild A4/A5 aus den Herstellerangaben</figcaption></figure>
+      <figure><img class="shot paper" src="img/pruefplakette.jpg" width="525" height="373" loading="lazy" alt="Prüfplakette mit QR-Code, nächster Prüfung 11/2027 und Ampel Gelb"><figcaption>Prüfplakette mit QR-Code – der Status steckt im Code, ohne Server</figcaption></figure>
+      <figure><img class="shot" src="img/dunkelmodus.jpg" width="1180" height="780" loading="lazy" alt="Übersicht der App im Dunkelmodus"><figcaption>Hell, dunkel oder automatisch nach System</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="installieren" class="alt">
+  <div class="wrap">
+    <h2>Installieren</h2>
+    <p class="sub">Für Linux Mint, Ubuntu und Debian. Benötigte Systempakete werden bei der Installation automatisch mitinstalliert.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Installationsdatei herunterladen</h3>
+        <p><a href="@REPO_URL@/releases/download/v@VERSION@/regalpruefung_@VERSION@_all.deb"><b>regalpruefung_@VERSION@_all.deb</b></a> – oder im Terminal:</p>
+        <div class="code"><pre><code>wget @REPO_URL@/releases/download/v@VERSION@/regalpruefung_@VERSION@_all.deb</code></pre><button class="copy" type="button">Kopieren</button></div>
+      </div>
+      <div class="step">
+        <h3>Installieren</h3>
+        <p>Die Datei im Dateimanager doppelklicken und „Paket installieren“ wählen – oder im Terminal:</p>
+        <div class="code"><pre><code>sudo apt install ./regalpruefung_@VERSION@_all.deb</code></pre><button class="copy" type="button">Kopieren</button></div>
+      </div>
+      <div class="step">
+        <h3>Starten</h3>
+        <p>Anwendungsmenü › <b>Büro › Regalprüfung</b> oder im Terminal <code>regalpruefung</code>. Das <a href="handbuch.pdf">Handbuch</a> öffnet sich in der App über <b>Norm-Hilfe › Handbuch öffnen</b>.</p>
+      </div>
+    </div>
+    <div class="req">
+      <div><b>Aktualisieren</b>Neue .deb-Datei genauso installieren – alle Anlagen, Prüfungen und Fotos bleiben erhalten.</div>
+      <div><b>Entfernen</b><code>sudo apt remove regalpruefung</code> – die Daten bleiben im persönlichen Ordner.</div>
+      <div><b>Alle Versionen</b><a href="@REPO_URL@/releases">GitHub-Releases</a> mit Installationsdatei und Handbuch.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lokal und sicher</h2>
+    <p class="sub">Prüfdaten gehören dem Prüfer und seinen Kunden – nicht einer Cloud.</p>
+    <div class="grid">
+      <div class="card"><h3>Ohne Cloud</h3><p>Kein Konto, keine Internetverbindung, keine Datenübertragung. Der Dienst ist nur auf dem eigenen Rechner erreichbar.</p></div>
+      <div class="card"><h3>Dreifach gesichert</h3><p>Tägliche Datenbanksicherung, automatische Zweitsicherung auf USB-Stick oder Netzlaufwerk, Komplettsicherung als ZIP.</p></div>
+      <div class="card"><h3>Ausfallsicher</h3><p>Jede Änderung wird atomar gespeichert; eine beschädigte Datenbank stellt die App beim Start selbst wieder her.</p></div>
+      <div class="card"><h3>Datenschutz</h3><p>Papier-Unterschriften werden nur als Nachweis abgelegt – die App schneidet keine Unterschrift aus und nutzt sie nicht weiter.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="owner">© 2026 Maximilian Baumbach · Alle Rechte vorbehalten. Eigentümer und Ersteller: Maximilian Baumbach.</p>
+    <p><a href="@REPO_URL@">GitHub</a> · <a href="handbuch.pdf">Handbuch</a> · <a href="@REPO_URL@/blob/main/THIRD-PARTY-NOTICES.md">Verwendete Bibliotheken und Schriften</a></p>
+    <p>Die App fasst die Anforderungen der DIN EN 15635 zusammen und ersetzt weder den Normtext noch die Fachkunde der befähigten Person. Alle Abbildungen zeigen Beispieldaten der fiktiven Firma „Musterlager GmbH“.</p>
+    <p>Diese Seite lädt keine externen Schriften oder Skripte und setzt keine Cookies.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('code').textContent;
+      var done = function () { btn.textContent = 'Kopiert ✓'; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    });
+  });
+</script>
+</body>
+</html>

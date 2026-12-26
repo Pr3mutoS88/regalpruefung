@@ -1,0 +1,230 @@
+REGALPRÜFUNG – Linux-App
+Regalinspektionen nach DIN EN 15635 durchführen und protokollieren
+© 2026 Maximilian Baumbach · Alle Rechte vorbehalten
+Version 2.1 · Eigentümer und Ersteller: Maximilian Baumbach
+
+INSTALLATION
+  Installationsdatei:  regalpruefung_2.1_all.deb
+  1. Die Datei doppelklicken – die Paketinstallation öffnet sich.
+  2. „Paket installieren“ wählen und mit dem eigenen Passwort bestätigen.
+     Benötigte Systempakete (Python, GTK, WebKitGTK) werden automatisch mitinstalliert.
+  3. Starten über das Anwendungsmenü › Büro › „Regalprüfung“ oder im Terminal:  regalpruefung
+  Alternativ im Terminal:  sudo apt install ./regalpruefung_2.1_all.deb
+
+  Die App öffnet sich als eigenes Programmfenster (GTK + WebKitGTK) – ohne Browser.
+  Sie läuft vollständig lokal – ohne Internet und ohne Konto.
+  Eine frühere Installation (bis 1.25 über install.sh) wird automatisch übernommen und aufgeräumt;
+  die Daten bleiben unverändert.
+
+HANDBUCH
+  Ausführliche Anleitung: /opt/regalpruefung/app/handbuch.pdf (auch über die App erreichbar).
+
+TASTENKÜRZEL
+  Strg+R / F5  neu laden        Strg+P  drucken          F11  Vollbild
+  Strg + / − / 0  Zoom          Strg+Q  beenden
+  Ein zweiter Start holt das bereits offene Fenster nach vorn.
+
+WO LIEGT WAS?
+  Daten (Datenbank, PDFs, Fotos):  ~/.local/share/regalpruefung/
+     db.json         alle Anlagen, Prüfungen, Mängel, Einstellungen
+     files/          Original-PDFs, Fotos
+     backups/        automatische tägliche Sicherung der Datenbank (60 Tage)
+  Exporte (Protokolle, CSV, Sicherungen):  ~/Dokumente/Regalprüfung/
+  Programm:  /opt/regalpruefung/   (Start: /usr/bin/regalpruefung)
+  Protokoll des Dienstes:  ~/.local/state/regalpruefung/server.log
+
+ERSTER START
+  Ohne vorhandene Daten startet die App leer. Daten von einem anderen Rechner übernehmen:
+  Einstellungen › Lokale Daten › „Sicherung wiederherstellen …“ und die Komplettsicherung (ZIP) wählen.
+
+FUNKTIONEN AM PC (Auswahl)
+  Messungen (Lot, Traversen) je Prüfung mit Ampel, Vorwert der letzten Prüfung und Messprotokoll im PDF.
+  Belastungsschild als PDF (A4 oder A5 quer) aus den Anlagendaten.
+  Erinnerung an Prüftermine: Systembenachrichtigung bei der Anmeldung und täglich ab 8 Uhr.
+  Kalenderexport (.ics): Einstellungen › Prüftermine im Kalender.
+
+DARSTELLUNG
+  Hell / Dunkel / Automatisch: Symbol oben rechts in der Kopfzeile oder Einstellungen › Darstellung.
+  PDF-Protokolle und Ausdrucke sind immer hell.
+
+DATENSICHERUNG
+  Zweitsicherung (automatisch): Einstellungen › Zweitsicherung › „Ordner wählen …“ oder ein angeschlossenes
+  Laufwerk antippen (USB-Stick, externe Festplatte, Netzlaufwerk). Die App sichert dann täglich – nur bei
+  Änderungen – eine Komplettsicherung (ZIP inkl. PDFs und Fotos) in den Unterordner „Regalprüfung Sicherung“
+  und behält die letzten 14 (einstellbar). Ist das Laufwerk nicht angesteckt, wartet sie und sichert kurz nach
+  dem Einstecken. „Jetzt sichern“ sichert sofort.
+  Komplettsicherung von Hand: Einstellungen › Lokale Daten › „Komplettsicherung (ZIP inkl. PDFs)“ – landet im
+  Export-Ordner.
+  Wiederherstellen: Einstellungen › Lokale Daten › „Sicherung wiederherstellen …“.
+  Auf einem neuen Rechner: App installieren, Sicherung wiederherstellen – fertig.
+
+NEU IN 2.1 – Veröffentlichungsfassung
+  - Kurz-Checkliste neutral beschriftet; Handbuch durchgehend mit neutralen Beispieldaten.
+
+NEU IN 2.0 – finale Version
+  - Kundenübersicht (Menü „Kunden“): Ansprechpartner, Anlagen, nächster Termin, offene Mängel je Kunde.
+  - Prüfplanung für die nächsten 12 Monate – Ansicht, PDF und CSV, auch je Kunde.
+  - Protokoll und Sammelprotokoll per E-Mail: Mailprogramm öffnet sich mit PDF-Anhang, Empfänger und Anschreiben.
+  - Rückfrage bei ungespeicherten Änderungen (Regalanlage, Einstellungen, Fenster schließen).
+  - Behoben: Sonderzeichen (Ł, Č, ≈, ✓, Emoji) im PDF lesbar; Datumsrechnung am Monatsende; CSV gegen
+    Formel-Ausführung geschützt; Mängel-CSV beachtet die Kundenauswahl; Escape schließt Dialoge sauber.
+
+NEU IN 1.47
+  - Handbuch-Layout: Inhaltsverzeichnis sauber ausgerichtet, keine halbleeren Seiten am Kapitelende.
+
+NEU IN 1.46
+  - Handbuch: Deckblatt ohne Zusatz „Linux“.
+
+NEU IN 1.45
+  - Protokollzeile „Nachweise“ kompakt: nur Hauptnachweise („Im Protokoll nennen“), weitere als Anzahl.
+
+NEU IN 1.44
+  - Meine Qualifikationsnachweise (Einstellungen): Zertifikate des Prüfers als PDF, Scan oder Foto mit Aussteller,
+    Nummer und Gültigkeit. Das Protokoll nennt die am Prüfdatum gültigen Nachweise, die Ablage legt Kopien im
+    Kundenordner ab (Qualifikationsnachweise_Pruefer), die Übersicht warnt 60 Tage vor Ablauf.
+
+NEU IN 1.43
+  - Beschädigte Datenbank (z. B. nach Stromausfall) wird beim Start automatisch aus der neuesten Sicherung
+    wiederhergestellt – mit Benachrichtigung und Hinweis in der Übersicht. Tagessicherung schon beim Start.
+  - Komplette Überprüfung: Funktionstests, Datensicherheit, Installationspaket, Handbuch.
+
+NEU IN 1.42
+  - „Nachweis da – bestätigen“ auf der Startseite öffnet direkt das Bestätigungsformular.
+  - Prüfrunde: Hinweis „Betreiber-Unterschrift fehlt“ ganz oben mit „Auf Papier unterschrieben …“.
+
+NEU IN 1.41
+  - Nach dem Hochladen eines Nachweises öffnet sich direkt die Bestätigung „Auf Papier unterschrieben“,
+    solange die Betreiber-Unterschrift fehlt (das Hochladen allein ist noch keine Bestätigung).
+  - Hinweis „Betreiber-Unterschrift nachreichen“: Prüfrunden als eine Schaltfläche, Nachweise markiert.
+
+NEU IN 1.40
+  - Kundenauswahl oben rechts (ab zwei Kunden): Übersicht, Anlagen, Prüfungen, Mängel und Prüfrunde
+    auf einen Kunden beschränken. Neue Anlagen übernehmen Kunde, Anschrift und Ansprechpartner.
+  - Oben links steht immer „Regalprüfung“; Einstellungen trennen eigene Prüferdaten klar von Kundendaten.
+
+NEU IN 1.39
+  - Behoben: leere Zwischenseiten im Sammelprotokoll (eine Seite je Anlage; Hinweis auf die Unterschriften
+    des Deckblatts steht in den Prüfungsdaten).
+  - Einzelprotokolle ohne fast leere letzte Seite: passt nur der Unterschriftsblock nicht mehr, wird das
+    Protokoll automatisch etwas dichter gesetzt.
+
+NEU IN 1.38
+  - PDF-Kopf: Firma und Befähigungen des Prüfers vollständig statt mit „…“ abgeschnitten.
+  - PDF-Fußzeile: „Erstellt mit Regalprüfung v1.38“ – ohne Zusatz „Linux“.
+
+NEU IN 1.37
+  - Betreiber unterschreibt auf Papier: Bestätigung „Auf Papier unterschrieben …“ mit Name und Datum,
+    einzeln oder einmal für die ganze Prüfrunde (wird in alle Einzelprotokolle übernommen).
+  - Nachweise je Protokoll (Scan, Foto oder PDF des unterschriebenen Blatts) – werden neben Protokoll und
+    Sammelprotokoll abgelegt. Die Unterschrift wird daraus nicht weiterverwendet.
+  - Behoben: ein offener Dialog blieb beim Wechsel der Ansicht stehen.
+  - Einstellung „Prüfplaketten anzeigen“ (Voreinstellung Aus): Die Prüfplakette ist optional und erscheint
+    in Regalanlage und Prüfrunde nur, wenn sie eingeschaltet ist.
+  - Plakette: lange Anlagennamen werden sauber gekürzt.
+
+NEU IN 1.36
+  - Prüfplakette mit QR-Code (Aufkleber 70 × 42,3 mm auf A4-Bogen oder Schild A6), einzeln oder für die ganze
+    Prüfrunde. Der QR-Code enthält den Prüfstatus als Text – mit jeder Handy-Kamera lesbar, ohne Internet.
+  - Prüf-Nr. im Prüfprotokoll (gleiche Nummer wie auf der Plakette).
+  - Behoben: leeres Prüfdatum; Warnung, wenn die nächste Prüfung nicht nach dem Prüfdatum liegt (auch im Datencheck);
+    verwaiste Fotos werden gelöscht (täglicher Papierkorb, 60 Tage); gleichnamige Anlagen überschreiben sich
+    in der Ablage nicht mehr.
+  - Unterschriften als Dateien statt in der Datenbank – Datenbank deutlich kleiner, App bleibt dauerhaft schnell.
+
+NEU IN 1.35
+  - Prüfrunde: „Alle fertigen mit meiner Unterschrift abschließen“ – vollständig bewertete Prüfungen in einem Schritt.
+  - In jeder Prüfung einer Runde: „← Vorherige Anlage“ / „Nächste Anlage →“.
+  - Kundendaten (Anschrift, Kontakt, Regalverantwortliche/r) nach dem Speichern für alle Anlagen des Kunden übernehmen.
+  - Sammelprotokoll wird bei vollständiger Runde automatisch abgelegt; Nachdruck ersetzt statt „(2)“.
+  - Prüfpunkte, die in der Vorprüfung „n. z.“ waren, werden wieder als „n. z.“ vorgeschlagen.
+
+NEU IN 1.34
+  - Nachprüfung zu jeder abgeschlossenen Prüfung (auch Grün und übernommene Prüfungen) über „Nachprüfung starten“.
+  - Kompaktes Prüfprotokoll: im Regelfall höchstens 2 Seiten (Stammdaten und Prüfpunkte zweispaltig,
+    Fotos zu dritt). Sammel-PDF entsprechend kürzer.
+
+NEU IN 1.33
+  - Sammel-PDF: Einzelprotokolle ohne eigene Unterschriftsfelder – es gilt die Bestätigung auf dem Deckblatt.
+    Einzeln gespeicherte Protokolle enthalten weiterhin die Unterschriften.
+
+NEU IN 1.32
+  - Betreiber-Unterschrift der Prüfrunde gilt je Kunde für das gesamte Sammelprotokoll (statt je Standort).
+  - Bestätigung mit Prüfer- und Betreiber-Unterschrift kompakt auf dem Deckblatt des Sammel-PDF.
+
+NEU IN 1.31
+  - Prüfungen › Vergangen: Abschnitt „Abgeschlossene Prüfrunden“ – Sammelprotokoll jederzeit nachdrucken.
+
+NEU IN 1.30
+  - Prüfrunde: Betreiber unterschreibt einmal je Standort für alle Anlagen; die Unterschrift wird in die
+    Einzelprotokolle übernommen (vorhandene eigene Unterschriften bleiben). Auch „Überspringen – später nachreichen“.
+  - Sammel-PDF: Deckblatt mit Bestätigung, Prüfer-Unterschrift und Betreiber-Unterschrift(en).
+  - Gezeichnete Unterschriften werden auf die Unterschrift zugeschnitten (im PDF größer und gleichmäßig).
+
+NEU IN 1.29
+  - Meine Unterschrift: eigene Unterschrift einmal hinterlegen (Einstellungen) – aus einem Foto/Scan
+    (Papier, Schatten und Flecken werden automatisch entfernt) oder einmal gezeichnet. Im Abschluss genügt
+    dann ein Klick auf „Mit meiner Unterschrift unterschreiben“.
+  - Unterschriften werden im Protokoll unverzerrt eingepasst.
+
+NEU IN 1.28
+  - Behoben: „Feld leeren“ leerte das Unterschriftsfeld im Programmfenster nicht.
+  - Neu: Betreiber-Unterschrift „Überspringen – später nachreichen“; Hinweis in der Übersicht, Vermerk im
+    Protokoll, beim Nachreichen wird das abgelegte Protokoll automatisch aktualisiert.
+
+NEU IN 1.27
+  - Behoben: Nach dem Umstieg von einer früheren Installation fehlten Menü- und Schreibtisch-Symbol
+    (veralteter Symbol-Index im Benutzerordner). Das Paket erneuert ihn jetzt automatisch.
+  - Programmsymbol unter eindeutigem Namen (de.mbaumbach.Regalpruefung); Schreibtisch-Verknüpfungen werden
+    bei jeder Installation auf den aktuellen Stand gebracht.
+
+NEU IN 1.26
+  - Installationsdatei (.deb): Installation per Doppelklick, Abhängigkeiten werden automatisch installiert,
+    Programm unter /opt/regalpruefung, Eintrag in der Anwendungsverwaltung, sauberes Entfernen.
+  - Nach einem Update startet der lokale Dienst automatisch in der neuen Version.
+  - Schnelleres Speichern: nach eigenen Änderungen wird nur noch das Nötige neu geladen.
+  - Weniger Neuzeichnen beim Start und bei mehreren Änderungen kurz hintereinander.
+  - Autostart-Eintrag der Erinnerung wird ignoriert, wenn die App entfernt wurde.
+
+NEU IN 1.25
+  - Benutzerhandbuch (PDF) mit ausführlicher Beschreibung aller Funktionen, Inhaltsverzeichnis und
+    Bildschirmfotos: app/handbuch.pdf. Öffnen über Norm-Hilfe › „Handbuch öffnen“, Einstellungen › Handbuch
+    oder Rechtsklick auf das Programmsymbol im Menü › „Handbuch öffnen“.
+  - Das Handbuch wird mit jeder neuen Version fortgeführt (Änderungsverlauf im Anhang C).
+
+NEU IN 1.24
+  - Unterschrift des Betreibers / der Regalverantwortlichen (Kenntnisnahme) im Abschluss – erscheint im Protokoll.
+  - Automatische Protokoll-Ablage beim Abschließen: Export-Ordner › Protokolle › Kunde › Anlage › Jahr
+    (abschaltbar in den Einstellungen; „Alle Protokolle jetzt ablegen“ legt auch ältere ab).
+  - Datencheck: Übersicht fehlender Stammdaten (Prüfer und Anlagen) mit direktem Sprung zum Bearbeiten.
+  - Fotos per Drag & Drop (mehrere auf einmal) oder Einfügen mit Strg+V in den Mangel-Dialog.
+  - Checkliste per Tastatur: ↑/↓ bzw. Leertaste Prüfpunkt wählen, 1 = i. O., 2 = Mangel, 3 = n. z.
+  - Eigene Mängelvorlagen: Einstellungen › Mängelvorlagen (anlegen, ändern, löschen, Standard wiederherstellen).
+
+ÄNDERUNGEN IN 1.23 (Prüfung und Fehlerbehebung)
+  - Datum neuer Prüfungen/Fristen jetzt in Ortszeit (vorher zwischen 0 und 2 Uhr der Vortag).
+  - Lokaler Dienst weist bei vielen gleichzeitigen Anfragen keine Verbindungen mehr ab.
+  - Wiederherstellen zeigt vorher Datum und Inhalt der Sicherung; leere Sicherungen werden abgelehnt.
+  - Protokolle kompakter: Fotos und Bestätigung auf der letzten Seite, wenn Platz ist.
+  - Sammelprotokoll: noch nicht bewertete Entwürfe erscheinen als „offen“ statt mit grüner Ampel.
+
+ÄNDERUNGEN IN 1.22
+  Zurückgebaut, weil nicht mehr benötigt: Google-Drive-Sicherung, Tablet-/Handy-Zugang im WLAN,
+  Prüfbogen-PDF fürs Handy, Datei-Abgleich. Beim ersten Start räumt die App die zugehörigen Einstellungen,
+  den Autostart-Dienst und die Google-Drive-Verbindung (rclone) automatisch auf. Bereits in Google Drive
+  abgelegte Sicherungen bleiben dort, bis du den Ordner „Regalprüfung Sicherung“ in Drive selbst löschst.
+
+AKTUALISIEREN
+  Die neue .deb-Datei doppelklicken und installieren. Vorhandene Daten bleiben erhalten.
+  Ist die App dabei geöffnet, bitte danach neu starten.
+
+DEINSTALLIEREN
+  Anwendungsverwaltung bzw. Paketverwaltung › „regalpruefung“ entfernen, oder:  sudo apt remove regalpruefung
+  Daten bleiben erhalten (~/.local/share/regalpruefung, ~/Dokumente/Regalprüfung).
+
+TECHNIK
+  Lokaler Dienst (Python-Standardbibliothek) auf 127.0.0.1:8615, nur vom eigenen Rechner erreichbar.
+  Port ändern: RP_PORT=8700 regalpruefung
+  Der Dienst beendet sich 15 Minuten nach dem Schließen des Fensters selbst.
+  Browser statt Programmfenster erzwingen:  RP_BROWSER=1 regalpruefung
+  Enthaltene Bibliotheken: jsPDF (MIT), jsPDF-AutoTable (MIT), Schriften Barlow Condensed und
+  IBM Plex (SIL Open Font License) – Lizenztexte in app/lib und app/fonts.

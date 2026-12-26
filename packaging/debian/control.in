@@ -1,0 +1,15 @@
+Package: regalpruefung
+Architecture: all
+Maintainer: Maximilian Baumbach <noreply@localhost>
+Depends: python3 (>= 3.7), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 | gir1.2-webkit2-4.0, xdg-utils
+Recommends: libnotify-bin, zenity
+Section: misc
+Priority: optional
+Description: Regalprüfung – Regalinspektionen nach DIN EN 15635
+ Professionelles Werkzeug für die Experteninspektion ortsfester Regalanlagen:
+ Anlagenverwaltung, Checkliste, Messungen, Mängel mit Ampelbewertung und Fotos,
+ Unterschriften, PDF-Protokolle, Mängelverfolgung, Prüfrunden, Erinnerungen
+ und Datensicherung. Läuft vollständig lokal als eigenes Programmfenster.
+ .
+ © 2026 Maximilian Baumbach · Alle Rechte vorbehalten.
+ Eigentümer und Ersteller: Maximilian Baumbach.

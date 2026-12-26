@@ -1,0 +1,21 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Regalprüfung
+Upstream-Contact: Maximilian Baumbach <noreply@localhost>
+
+Files: *
+Copyright: 2026 Maximilian Baumbach
+License: proprietary
+ © 2026 Maximilian Baumbach · Alle Rechte vorbehalten.
+ Eigentümer und Ersteller von Programm, Skripten, Protokollvorlagen und Handbuch ist
+ Maximilian Baumbach. Vervielfältigung, Weitergabe oder Veränderung – auch auszugsweise –
+ nur mit seiner schriftlichen Zustimmung.
+
+Files: opt/regalpruefung/app/lib/*
+Copyright: James Hall, yWorks GmbH und Mitwirkende (jsPDF); Simon Bengtsson und Mitwirkende (jsPDF-AutoTable)
+License: MIT
+ Siehe /opt/regalpruefung/app/lib/LICENSE-jspdf.txt und LICENSE-autotable.txt.
+
+Files: opt/regalpruefung/app/fonts/*
+Copyright: The Barlow Project Authors; IBM Corp. (IBM Plex)
+License: OFL-1.1
+ Siehe /opt/regalpruefung/app/fonts/OFL-Barlow.txt und OFL-IBMPlex.txt.

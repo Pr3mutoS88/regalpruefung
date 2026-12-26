@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+# Regalprüfung – vor dem Entfernen/Aktualisieren · © 2026 Maximilian Baumbach
+
+bash -s <<'QUIT' || true
+
+dienst_beenden() {
+  python3 - <<'PY' 2>/dev/null || true
+import json, urllib.request
+O = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+for port in range(8615, 8620):
+    try:
+        with O.open(f"http://127.0.0.1:{port}/api/ping", timeout=1) as r:
+            if json.load(r).get("app") == "regalpruefung-mb":
+                O.open(urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", data=b"", method="POST"), timeout=2)
+                print(f"Regalprüfung: laufender Dienst (Port {port}) beendet – bitte die App neu starten, falls sie geöffnet war.")
+    except Exception:
+        pass
+PY
+}
+
+dienst_beenden
+QUIT
+rm -rf /opt/regalpruefung/__pycache__   # aus früheren Paketständen
+exit 0
