@@ -1,6 +1,7 @@
 REGALPRÜFUNG – Linux-App
 Regalinspektionen nach DIN EN 15635 durchführen und protokollieren
 © 2026 Maximilian Baumbach · Alle Rechte vorbehalten
+Das veröffentlichte Programm darf zum privaten Gebrauch genutzt werden.
 Version 2.1.1 · Eigentümer und Ersteller: Maximilian Baumbach
 
 INSTALLATION

@@ -54,7 +54,7 @@ Steht auf `main` eine neue Version, baut GitHub Actions automatisch das Paket un
 © 2026 Maximilian Baumbach · **Alle Rechte vorbehalten.**
 
 Eigentümer und Ersteller von Programm, Skripten, Protokollvorlagen, Handbuch und Produktseite ist **Maximilian Baumbach**.
-Der Quellcode ist zur Ansicht veröffentlicht; es wird **keine Lizenz** erteilt. Vervielfältigung, Weitergabe oder Veränderung – auch auszugsweise – nur mit schriftlicher Zustimmung des Eigentümers.
+Das veröffentlichte Programm darf zum privaten Gebrauch genutzt werden. Der Quellcode ist zur Ansicht veröffentlicht; eine weitergehende Lizenz wird nicht erteilt. Vervielfältigung, Weitergabe oder Veränderung – auch auszugsweise – nur mit schriftlicher Zustimmung des Eigentümers.
 
 Ausgenommen sind die enthaltenen Bibliotheken und Schriften Dritter, die unter ihren eigenen Lizenzen stehen – siehe [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
