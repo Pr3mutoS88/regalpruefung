@@ -87,7 +87,7 @@
    ${drives.length?`<div class="stack"><div class="label">Angeschlossene Laufwerke – antippen zum Übernehmen</div><div class="row">${drives.map(d=>`<button class="btn sm" data-rp="useDrive" data-path="${E(d.ziel)}" title="${E(d.ziel)}">Laufwerk „${E(d.name)}“${d.frei!=null?` <span class="muted">· ${E(gb(d.frei))}</span>`:""}</button>`).join("")}</div></div>`:""}
    <div class="row">${o.dialog?`<button class="btn" data-rp="choose">Ordner wählen …</button>`:""}<button class="btn steel" data-rp="offRun" ${o.running||!o.path?"disabled":""}>Jetzt sichern</button>
     <button class="btn ghost" data-rp="togglePath">Pfad von Hand eintragen</button></div>
-   <div class="form-grid" id="rpPathRow" hidden><label class="field wide"><span>Zielordner</span><input type="text" id="rpOffPath" value="${E(o.path)}" placeholder="/media/max/USB-STICK/Regalprüfung Sicherung"></label></div>
+   <div class="form-grid" id="rpPathRow" hidden><label class="field wide"><span>Zielordner</span><input type="text" id="rpOffPath" value="${E(o.path)}" placeholder="/media/benutzer/USB-STICK/Regalprüfung Sicherung"></label></div>
    <div class="row" id="rpPathSave" hidden><button class="btn" data-rp="savePath">Pfad übernehmen</button></div>
    <div class="row" style="justify-content:space-between;align-items:center">
     <label class="row small" style="gap:8px"><input type="checkbox" data-rpc="offEnabled" ${o.enabled?"checked":""} ${o.path?"":"disabled"}> Täglich automatisch sichern</label>
