@@ -23,7 +23,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Seite zusammenstellen
         run: |
           VERSION="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' src/server.py)"
@@ -35,9 +35,9 @@ jobs:
           cp src/app/handbuch.pdf _site/handbuch.pdf
           sed -i -e "s|@VERSION@|${VERSION}|g" -e "s|@REPO_URL@|${REPO_URL}|g" -e "s|@BASE_URL@|${BASE_URL}|g" _site/index.html
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
