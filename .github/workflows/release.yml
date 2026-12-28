@@ -1,26 +1,63 @@
 # Installationspaket bauen und als GitHub-Release veröffentlichen · © 2026 Maximilian Baumbach
+#
+# Eine neue Version auf main veröffentlicht sich selbst: Steht in src/server.py eine Version, zu der es noch kein
+# Release gibt, wird das Paket gebaut und als GitHub-Release samt Tag veröffentlicht.
+# Pull Requests: nur bauen und prüfen, es wird nichts veröffentlicht.
+# Von Hand (Run workflow auf main): baut die aktuelle Version neu und ersetzt die Dateien des Releases.
 name: Release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
-    runs-on: ubuntu-latest
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      bauen: ${{ steps.v.outputs.bauen }}
+      veroeffentlichen: ${{ steps.v.outputs.veroeffentlichen }}
     steps:
       - uses: actions/checkout@v7
-      - name: Version prüfen
+        with:
+          persist-credentials: false
+      - name: Version prüfen, was ist zu tun?
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' src/server.py)"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
-            echo "Tag ${GITHUB_REF_NAME} passt nicht zur App-Version ${VERSION}" >&2; exit 1
+          ver="$(sed -n 's/^APP_VERSION = "\(.*\)"/\1/p' src/server.py)"
+          [ -n "$ver" ] || { echo "::error::APP_VERSION nicht gefunden"; exit 1; }
+          grep -q "^## $ver " CHANGELOG.md || { echo "::error::CHANGELOG.md hat keinen Abschnitt $ver"; exit 1; }
+          bauen=true; veroeffentlichen=false
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            veroeffentlichen=true
+            if [ "$GITHUB_EVENT_NAME" = push ] && gh release view "v$ver" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "Version $ver ist schon veröffentlicht, nichts zu tun."
+              bauen=false; veroeffentlichen=false
+            fi
           fi
+          printf 'version=%s\nbauen=%s\nveroeffentlichen=%s\n' "$ver" "$bauen" "$veroeffentlichen" | tee -a "$GITHUB_OUTPUT"
+
+  bauen:
+    needs: plan
+    if: needs.plan.outputs.bauen == 'true'
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Paket bauen
         run: ./build-deb.sh
       - name: Paket testen
@@ -28,6 +65,36 @@ jobs:
           dpkg-deb -I "dist/regalpruefung_${VERSION}_all.deb"
           dpkg-deb -c "dist/regalpruefung_${VERSION}_all.deb" | grep -q opt/regalpruefung/server.py
           cp src/app/handbuch.pdf "dist/Regalpruefung_Handbuch_v${VERSION}.pdf"
+      - name: Dienst startet
+        run: |
+          RP_PORT=8699 RP_DATA="$RUNNER_TEMP/daten" RP_EXPORT="$RUNNER_TEMP/export" python3 build/pkg/opt/regalpruefung/server.py --keep > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 20); do curl -sf http://127.0.0.1:8699/api/ping > /dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8699/ | grep -q "APP_VERSION=\"${VERSION}\"" || { cat "$RUNNER_TEMP/server.log"; exit 1; }
+      - uses: actions/upload-artifact@v7
+        if: needs.plan.outputs.veroeffentlichen == 'true'
+        with:
+          name: release
+          path: |
+            dist/*.deb
+            dist/*.pdf
+          retention-days: 7
+
+  release:
+    needs: [plan, bauen]
+    if: needs.plan.outputs.veroeffentlichen == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # Tag und GitHub-Release anlegen
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: dist
       - name: Release anlegen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,5 +105,5 @@ jobs:
           if gh release view "v${VERSION}" >/dev/null 2>&1; then
             gh release upload "v${VERSION}" dist/*.deb dist/*.pdf --clobber
           else
-            gh release create "v${VERSION}" dist/*.deb dist/*.pdf --title "Regalprüfung ${VERSION}" --notes "$NOTES"
+            gh release create "v${VERSION}" dist/*.deb dist/*.pdf --target "$GITHUB_SHA" --title "Regalprüfung ${VERSION}" --notes "$NOTES" --latest
           fi
