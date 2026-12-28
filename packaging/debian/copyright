@@ -13,7 +13,7 @@ License: proprietary
 Files: opt/regalpruefung/app/lib/*
 Copyright: James Hall, yWorks GmbH und Mitwirkende (jsPDF); Simon Bengtsson und Mitwirkende (jsPDF-AutoTable)
 License: MIT
- Siehe /opt/regalpruefung/app/lib/LICENSE-jspdf.txt und LICENSE-autotable.txt.
+ Siehe /opt/regalpruefung/app/lib/LICENSE-jspdf.txt, LICENSE-jspdf-bausteine.txt und LICENSE-autotable.txt.
 
 Files: opt/regalpruefung/app/fonts/*
 Copyright: The Barlow Project Authors; IBM Corp. (IBM Plex)

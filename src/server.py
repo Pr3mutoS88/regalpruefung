@@ -14,7 +14,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 
 APP_ID = "regalpruefung-mb"
 HOST, PORT = "127.0.0.1", int(os.environ.get("RP_PORT", "8615"))
-APP_VERSION = "2.1"
+APP_VERSION = "2.1.1"
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_DIR = os.path.join(APP_DIR, "app")
 HOME = os.path.expanduser("~")

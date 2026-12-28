@@ -25,7 +25,7 @@ Die App läuft **vollständig lokal** als eigenes Programmfenster (Python, GTK 3
 Für Linux Mint, Ubuntu und Debian. Die Installationsdatei liegt bei den [Releases](https://github.com/Pr3mutoS88/regalpruefung/releases/latest).
 
 ```bash
-sudo apt install ./regalpruefung_2.1_all.deb
+sudo apt install ./regalpruefung_2.1.1_all.deb
 ```
 
 Danach starten über **Anwendungsmenü › Büro › Regalprüfung** oder im Terminal mit `regalpruefung`.
