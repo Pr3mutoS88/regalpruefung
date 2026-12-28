@@ -1,0 +1,16 @@
+{
+  "name": "regalpruefung-bausteine",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Mitgelieferte Bausteine mit fester Version, damit GitHub bekannte Sicherheitslücken meldet. Wird nicht ausgeliefert.",
+  "scripts": {
+    "test": "node tests/bausteine.mjs && node tests/pdf.mjs"
+  },
+  "dependencies": {
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
