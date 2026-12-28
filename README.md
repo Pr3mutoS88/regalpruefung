@@ -44,6 +44,8 @@ python3 handbuch/build_handbuch.py   # Handbuch → src/app/handbuch.pdf (option
 | `packaging/` | Menüeintrag, AppStream-Daten, Debian-Steuerdateien |
 | `handbuch/` | Handbuch-Quelltext, Abbildungen (nur Beispieldaten) und `build_handbuch.py` |
 | `docs/` | Produktseite (GitHub Pages) |
+| `package.json` | Versionen der PDF-Bibliotheken, damit GitHub bekannte Lücken meldet; liegt dem Paket nicht bei |
+| `tests/` | `npm ci --ignore-scripts && npm test`: Bibliotheken unverändert? PDFs mit erfundenen Daten erzeugen und prüfen |
 
 Steht auf `main` eine neue Version, baut GitHub Actions automatisch das Paket und legt Tag und Release mit Installationsdatei und Handbuch an. In Pull Requests wird nur gebaut und geprüft.
 
