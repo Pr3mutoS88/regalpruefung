@@ -15,6 +15,6 @@
   </description>
   <launchable type="desktop-id">de.mbaumbach.Regalpruefung.desktop</launchable>
   <categories><category>Office</category></categories>
-  <releases><release version="2.0" date="2026-11-12"/></releases>
+  <releases><release version="2.1.1" date="2026-12-28"/><release version="2.1" date="2026-12-26"/><release version="2.0" date="2026-11-12"/></releases>
   <content_rating type="oars-1.1"/>
 </component>

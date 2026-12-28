@@ -2,6 +2,11 @@
 
 Ausführlich im Handbuch, Anhang C. Neue Einträge stehen oben.
 
+## 2.1.1 – 28.12.2026 · Sicherheitsupdate
+
+- PDF-Bibliotheken erneuert: jsPDF 4.2.1 und jsPDF-AutoTable 5.0.9 schließen bekannte Sicherheitslücken. Aussehen und Inhalt der PDFs bleiben gleich.
+- Lizenztexte der in jsPDF eingebetteten Bausteine liegen jetzt bei.
+
 ## 2.1 – 26.12.2026 · Veröffentlichungsfassung
 - Kurz-Checkliste neutral beschriftet.
 - Handbuch durchgehend mit neutralen Beispieldaten (fiktive „Musterlager GmbH“ und „Musterprüfdienst“); Handbuch-Quelltext und Bauskript liegen im Ordner `handbuch/`.
