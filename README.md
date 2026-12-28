@@ -45,7 +45,7 @@ python3 handbuch/build_handbuch.py   # Handbuch → src/app/handbuch.pdf (option
 | `handbuch/` | Handbuch-Quelltext, Abbildungen (nur Beispieldaten) und `build_handbuch.py` |
 | `docs/` | Produktseite (GitHub Pages) |
 
-Ein Tag `v<Version>` baut über GitHub Actions automatisch das Paket und legt ein Release mit Installationsdatei und Handbuch an.
+Steht auf `main` eine neue Version, baut GitHub Actions automatisch das Paket und legt Tag und Release mit Installationsdatei und Handbuch an. In Pull Requests wird nur gebaut und geprüft.
 
 ## Urheberrecht
 
